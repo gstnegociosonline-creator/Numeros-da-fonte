@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 BASE_URL = os.environ.get("BASE_URL", "https://numeros-da-fonte.pages.dev").rstrip("/")
 TODAY = os.environ.get("BUILD_DATE", "2026-12-23")
+ASSET_V = "20261223-redesign"  # versiona CSS/JS para furar cache antigo
 
 # Cada algarismo: tema, fase, dom, sombra, cuidar, fazer, soltar,
 # conselho, direção, atenção, passo de hoje, declaração.
@@ -483,7 +484,7 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 {('<script type="application/ld+json">'+json.dumps(extra_ld,ensure_ascii=False)+'</script>') if extra_ld else ''}
 </head>
@@ -492,7 +493,7 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 <nav class="lang"><a href="{url_for('pt','home')}"{' class="on"' if lang=='pt' else ''}>PT</a><a href="{url_for('es','home')}"{' class="on"' if lang=='es' else ''}>ES</a></nav></header>
 <main>{body}</main>
 <footer>{esc(u['foot'])}</footer>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v={ASSET_V}" defer></script>
 </body></html>"""
 
 def write_page(path, content):

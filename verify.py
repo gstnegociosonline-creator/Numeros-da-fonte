@@ -39,7 +39,8 @@ def main():
         text = p.read_text(encoding="utf-8")
         for href in re.findall(r'href="(/[^"#]*)"', text):
             if href.startswith("//"): continue
-            target = DIST/"index.html" if href=="/" else DIST/href.strip("/")
+            href_path = href.split("?")[0]
+            target = DIST/"index.html" if href_path=="/" else DIST/href_path.strip("/")
             ok = target.exists() or (target/"index.html").exists()
             if not ok: broken[href]+=1
         low = text.lower()
