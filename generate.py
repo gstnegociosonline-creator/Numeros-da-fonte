@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 BASE_URL = os.environ.get("BASE_URL", "https://numeros-da-fonte.pages.dev").rstrip("/")
 TODAY = os.environ.get("BUILD_DATE", "2026-12-23")
-ASSET_V = "20261223-suave"  # versiona CSS/JS para furar cache antigo
+ASSET_V = "20261223-logo"  # versiona CSS/JS para furar cache antigo
 
 # Cada algarismo: tema, fase, dom, sombra, cuidar, fazer, soltar,
 # conselho, direção, atenção, passo de hoje, declaração.
@@ -224,8 +224,7 @@ a:hover{color:var(--gold)}
 header.site{max-width:880px;margin:auto;padding:18px 22px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{display:inline-flex;align-items:center;gap:10px;flex:none;white-space:nowrap;font-family:var(--sans);font-size:clamp(1.05rem,4.8vw,1.3rem);font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;line-height:1}
 .logo .gold{color:var(--gold)}
-.logo .mark{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold-soft);position:relative}
-.logo .mark::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--gold-soft)}
+.logo svg{flex:none;width:36px;height:36px;display:block}
 .lang{display:flex;gap:2px;background:var(--track);border:1px solid var(--line);border-radius:999px;padding:3px}
 .lang{flex:none}.lang a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:600;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
 .lang a.on{background:var(--active-bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold-soft),0 1px 5px rgba(0,0,0,.18)}
@@ -435,7 +434,8 @@ if(typeof document!=='undefined'){
 }
 """
 
-FAVICON = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='15' fill='#211a10'/><circle cx='32' cy='32' r='17' fill='none' stroke='#c9a227' stroke-width='3'/><circle cx='32' cy='32' r='5.5' fill='#e8c96a'/></svg>"""
+MARK_SVG = """<svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M 152 470 A 360 360 0 0 0 872 470" fill="none" stroke="#C99A2E" stroke-width="52" stroke-linecap="round"/><path d="M 272 470 A 240 240 0 0 0 752 470" fill="none" stroke="#C99A2E" stroke-width="52" stroke-linecap="round"/><path d="M 392 470 A 120 120 0 0 0 632 470" fill="none" stroke="#C99A2E" stroke-width="52" stroke-linecap="round"/><path d="M512 470 L512 838" stroke="#C99A2E" stroke-width="52" stroke-linecap="round"/><path d="M392 864 L632 864" stroke="#C99A2E" stroke-width="48" stroke-linecap="round"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(152 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(272 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(392 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(632 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(752 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(872 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(512 420) scale(1.33)" fill="#F0C94F"/></svg>"""
+FAVICON = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#171208'/><path d='M12 31 A20 20 0 0 0 52 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M18.7 31 A13.3 13.3 0 0 0 45.3 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M25.3 31 A6.7 6.7 0 0 0 38.7 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M32 31 L32 51' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M25 54 L39 54' stroke='#C99A2E' stroke-width='3.2' stroke-linecap='round'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(12 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(18.7 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(25.3 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(38.7 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(45.3 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(52 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(32 27) scale(1.35)' fill='#F0C94F'/></svg>"""
 
 UI = {
  "pt": dict(site="Números da Fonte", tag="A Fonte fala através de tudo. Escuta o que esse número veio te dizer.",
@@ -487,7 +487,7 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf5ec">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171208">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v={ASSET_V}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -496,7 +496,7 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 {('<script type="application/ld+json">'+json.dumps(extra_ld,ensure_ascii=False)+'</script>') if extra_ld else ''}
 </head>
 <body>
-<header class="site"><a class="logo" href="{url_for(lang,'home')}"><span class="mark" aria-hidden="true"></span>Números <span class="gold">da Fonte</span></a>
+<header class="site"><a class="logo" href="{url_for(lang,'home')}">{MARK_SVG}Números <span class="gold">da Fonte</span></a>
 <nav class="lang"><a href="{url_for('pt','home')}"{' class="on"' if lang=='pt' else ''}>PT</a><a href="{url_for('es','home')}"{' class="on"' if lang=='es' else ''}>ES</a></nav></header>
 <main>{body}</main>
 <footer>{esc(u['foot'])}</footer>
