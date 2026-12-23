@@ -3,3 +3,6 @@ dist/
 __pycache__/
 .pylibs/
 *.zip
+.livro-admin-token
+prototipo-livro/
+livro-oracoes-proposta.md
