@@ -133,3 +133,5 @@ export async function onRequestGet() {
     },
   });
 }
+
+export const onRequestHead = onRequestGet;
