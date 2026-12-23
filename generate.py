@@ -490,6 +490,7 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 <html lang="{'pt-BR' if lang=='pt' else 'es'}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="FeIAtR0vyP1GAhWDE2BnkuKFSJxBVuapcQgTy3AWLls" />
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canon)}">
 <link rel="alternate" hreflang="{'pt-BR' if lang=='pt' else 'es'}" href="{esc(canon)}">
