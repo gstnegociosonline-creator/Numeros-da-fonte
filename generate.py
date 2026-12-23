@@ -201,40 +201,112 @@ def reading(lang, label, digits, kind="numero"):
     }
 
 CSS = """
-:root{--bg:#fffaf0;--ink:#241a10;--muted:#5f4f3d;--gold:#8a5f00;--gold2:#d9a92c;--card:#fff;--line:#e3d3ae}
-*{box-sizing:border-box}html{font-size:19px}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.75}
-a{color:#8a5a00}header.site{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:auto}
-.logo{font-size:1.25rem;font-weight:bold;color:var(--ink);text-decoration:none}.logo span{color:var(--gold)}
-.lang a{margin-left:10px;text-decoration:none;font-weight:bold}
-main{max-width:760px;margin:auto;padding:10px 20px 60px}
-.hero{text-align:center;padding:8px 0 2px}.hero h1{font-size:clamp(1.35rem,7vw,1.9rem);line-height:1.15;margin:.1em 0;white-space:nowrap}.tag{color:var(--muted);font-style:italic;font-size:1rem;line-height:1.45;max-width:34em;margin:.3em auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 2px 14px rgba(120,90,20,.06)}
-label{font-weight:bold;display:block;margin-bottom:6px}
-input[type=text]{width:100%;font-size:1.35rem;padding:14px;min-height:58px;border:2px solid var(--gold2);border-radius:12px;background:#fffdf7}
-button{background:var(--gold);color:#fff;border:0;border-radius:12px;padding:14px 24px;min-height:54px;font-size:1.1rem;cursor:pointer;margin-top:10px;font-family:inherit}
-button:hover{background:#9a7209}.tabs{display:flex;gap:10px;justify-content:center;margin:10px 0 4px}
-.tabs button{background:#fff;color:var(--ink);border:2px solid var(--gold2)}.tabs button.on{background:var(--gold);color:#fff}
-h1.num{font-size:3.2rem;text-align:center;margin:.1em 0;color:var(--gold)}
-.lead{font-size:1.2rem}.crumb{color:var(--muted);font-size:.92rem}
-.tres{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:640px){.tres{grid-template-columns:1fr 1fr 1fr}}
-.tres div{background:#fff8e6;border:1px solid var(--line);border-radius:12px;padding:14px}
-.tres h3{margin:.1em 0;color:var(--gold)}
-.decl{font-size:1.25rem;text-align:center;font-style:italic}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{background:#fff8e6;border:1px solid var(--gold2);border-radius:10px;padding:6px 10px;text-align:center}
-.chip b{font-size:1.3rem;display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.grid a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;text-decoration:none}
-footer{max-width:760px;margin:auto;padding:20px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
-.rel a{margin-right:12px}details{margin-top:12px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.actions button{margin-top:0}
-.actions button.ghost{background:#fff;color:var(--ink);border:2px solid var(--gold2)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.ritual{text-align:center}.ritual .frase{font-size:1.45rem;font-style:italic;color:var(--gold)}
-.steps{display:grid;gap:12px}@media(min-width:640px){.steps{grid-template-columns:1fr 1fr 1fr}}
-.steps div{background:#fff8e6;border:1px solid var(--line);border-radius:12px;padding:14px}
-@media(max-width:640px){html{font-size:18px}main{padding:2px 16px 44px}header.site{padding:10px 16px}.hero{padding:6px 0 0}.tag{font-size:.98rem}.card{padding:16px;margin:12px 0}.tabs button{flex:1;padding:12px 8px}form button{width:100%}input[type=text]{font-size:1.2rem}.ritual .frase{font-size:1.25rem}h1.num{font-size:2.4rem}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{
+--bg:#faf5ec;--surface:#fffdf8;--ink:#211a10;--body:#332a1a;--muted:#6b5b3e;
+--gold:#8a5f00;--gold-deep:#6e4c00;--gold-soft:#c9a227;--gold-pale:#f6edd8;
+--line:#e4d6b8;--radius:20px;--shadow:0 10px 34px rgba(94,70,18,.09);
+--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+--sans:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{font-size:18px;scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--body);line-height:1.72;
+background:radial-gradient(1100px 480px at 50% -160px,rgba(201,162,39,.16),rgba(201,162,39,0) 62%),linear-gradient(180deg,#fbf7ef,#faf5ec 320px)}
+::selection{background:#ecd9a3;color:var(--ink)}
+a{color:var(--gold-deep);text-decoration-color:rgba(138,95,0,.4);text-underline-offset:3px;transition:color .18s ease}
+a:hover{color:var(--gold)}
+header.site{max-width:880px;margin:auto;padding:20px 22px 6px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:11px;font-family:var(--serif);font-size:1.42rem;font-weight:600;letter-spacing:.01em;color:var(--ink);text-decoration:none;line-height:1}
+.logo .gold{color:var(--gold)}
+.logo .mark{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold-soft);position:relative}
+.logo .mark::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--gold-soft)}
+.lang{display:flex;gap:2px;background:#f1e7d2;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:600;letter-spacing:.06em;color:var(--muted);min-height:36px;display:inline-flex;align-items:center}
+.lang a.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 5px rgba(94,70,18,.16)}
+main{max-width:720px;margin:auto;padding:14px 22px 64px}
+.hero{text-align:center;padding:26px 0 8px}
+.eyebrow{margin:0 0 10px;font-size:.78rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,7.6vw,2.9rem);line-height:1.08;margin:0;color:var(--ink);white-space:nowrap}
+.tag{font-family:var(--serif);font-style:italic;font-size:1.28rem;line-height:1.45;color:var(--muted);max-width:30em;margin:14px auto 0}
+.rule{display:flex;align-items:center;gap:12px;max-width:220px;margin:22px auto 4px;color:var(--gold-soft)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft))}
+.rule::after{background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.rule i{width:7px;height:7px;background:var(--gold-soft);transform:rotate(45deg);flex:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:18px 0;box-shadow:var(--shadow)}
+.card h2{font-family:var(--serif);font-size:1.55rem;font-weight:600;color:var(--ink);margin:.1em 0 .6em}
+.tabs{display:flex;gap:4px;max-width:430px;margin:22px auto 0;background:#f1e7d2;border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{flex:1;margin:0;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:var(--sans);font-size:1rem;font-weight:600;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(94,70,18,.16)}
+#painel-numero,#painel-nome{margin-top:14px}
+label{display:block;font-weight:600;font-size:.98rem;color:var(--ink);margin-bottom:9px}
+input[type=text]{width:100%;font-family:var(--sans);font-size:1.22rem;color:var(--ink);padding:14px 16px;min-height:58px;border:1.5px solid var(--line);border-radius:14px;background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
+input[type=text]::placeholder{color:#a08c63}
+input[type=text]:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+#q{text-align:center;letter-spacing:.1em;font-size:1.35rem}
+button{font-family:var(--sans)}
+form button[type=submit]{width:100%;margin-top:14px;min-height:56px;border:0;border-radius:14px;cursor:pointer;
+background:linear-gradient(135deg,#96690a,#6e4c00);color:#fff8e8;font-size:1.08rem;font-weight:600;letter-spacing:.03em;
+box-shadow:0 8px 20px rgba(110,76,0,.26);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+form button[type=submit]:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 11px 24px rgba(110,76,0,.3)}
+form button[type=submit]:active{transform:translateY(0)}
+details{margin-top:16px;color:var(--muted);font-size:.96rem}
+summary{cursor:pointer;font-weight:600;color:var(--gold-deep);min-height:44px;display:flex;align-items:center}
+.ritual{text-align:center;background:linear-gradient(160deg,#2a2113,#1d160c);border-color:#3a2d17;color:#efe4cb}
+.ritual .frase{font-family:var(--serif);font-style:italic;font-size:1.65rem;line-height:1.3;color:#e8c96a;margin:.15em 0 .5em}
+.ritual p{margin:.4em 0}
+.ritual a{color:#e8c96a}
+.steps{display:grid;gap:14px;counter-reset:passo}
+@media(min-width:640px){.steps{grid-template-columns:1fr 1fr 1fr}}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:.99rem}
+.steps div::before{counter-increment:passo;content:counter(passo);display:block;font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--gold-soft);line-height:1;margin-bottom:8px}
+.home-links{text-align:center;font-size:.97rem;color:var(--muted);margin:26px 0 0}
+.home-links a{white-space:nowrap}
+#recentes h2{margin-bottom:.3em}
+#recentes p{margin:.2em 0}
+.page-title{font-family:var(--serif);font-weight:600;font-size:2.1rem;color:var(--ink);text-align:center;margin:.5em 0 .2em}
+.crumb{color:var(--muted);font-size:.86rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;margin:22px 0 0}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--gold-deep)}
+h1.num{font-family:var(--serif);font-weight:600;font-size:clamp(3rem,13vw,4.4rem);line-height:1.05;text-align:center;margin:.12em 0 .05em;color:var(--ink)}
+h1.num::after{content:"";display:block;width:64px;height:2px;margin:16px auto 6px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent)}
+article{font-size:1.04rem}
+article p{margin:1.05em 0}
+.lead{font-family:var(--serif);font-size:1.42rem;line-height:1.5;color:var(--ink);text-align:center;margin:.7em auto 1.1em;max-width:32em}
+.tres{display:grid;grid-template-columns:1fr;gap:14px;margin:30px 0}
+@media(min-width:640px){.tres{grid-template-columns:1fr 1fr 1fr}}
+.tres div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold-soft);border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(94,70,18,.06)}
+.tres h3{margin:.05em 0 .45em;font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.tres p{margin:0;font-size:.99rem;line-height:1.65}
+.passo{background:var(--gold-pale);border:1px solid var(--line);border-left:4px solid var(--gold-soft);border-radius:14px;padding:16px 20px}
+.passo strong{color:var(--gold-deep)}
+.decl{font-family:var(--serif);font-style:italic;font-size:1.55rem;line-height:1.4;text-align:center;color:var(--gold-deep);margin:34px auto;max-width:30em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0}
+.actions button{min-height:50px;padding:11px 22px;border-radius:999px;cursor:pointer;font-size:.98rem;font-weight:600;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+#btn-copy{background:linear-gradient(135deg,#96690a,#6e4c00);color:#fff8e8;border:0;box-shadow:0 6px 16px rgba(110,76,0,.24)}
+#btn-copy:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.actions button.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.actions button.ghost:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
+.rel{text-align:center;color:var(--muted);font-size:.95rem;line-height:2.5}
+.rel strong{display:block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);line-height:1.6}
+.rel a{display:inline-block;margin:2px 3px;padding:5px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;line-height:1.7;transition:border-color .18s ease,background .18s ease}
+.rel a:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 13px;text-align:center;font-size:.92rem;color:var(--muted);min-width:74px}
+.chip b{font-family:var(--serif);font-size:1.65rem;font-weight:600;color:var(--gold-deep);display:block;line-height:1.15}
+#nome-resultado h3{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--ink);margin:.9em 0 .3em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:9px;margin-top:20px}
+.grid a{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 4px;text-align:center;text-decoration:none;font-weight:500;transition:border-color .18s ease,background .18s ease}
+.grid a:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
+footer{max-width:720px;margin:auto;padding:26px 22px 40px;color:var(--muted);font-size:.92rem;line-height:1.65;text-align:center;border-top:1px solid var(--line)}
+footer::before{content:"";display:block;width:7px;height:7px;margin:-30px auto 20px;background:var(--gold-soft);transform:rotate(45deg)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+@media(max-width:640px){
+main{padding:8px 17px 50px}header.site{padding:16px 17px 2px}
+.hero{padding:20px 0 4px}.tag{font-size:1.18rem}
+.card{padding:20px 18px;border-radius:18px}
+.ritual .frase{font-size:1.45rem}
+.lead{font-size:1.3rem}.decl{font-size:1.38rem}
+.actions button{flex:1 1 40%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 """
 
 JS = r"""
@@ -357,7 +429,7 @@ if(typeof document!=='undefined'){
 }
 """
 
-FAVICON = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#fffaf0'/><text x='32' y='42' font-size='26' text-anchor='middle' fill='#b8860b' font-family='Georgia'>369</text></svg>"""
+FAVICON = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='15' fill='#211a10'/><circle cx='32' cy='32' r='17' fill='none' stroke='#c9a227' stroke-width='3'/><circle cx='32' cy='32' r='5.5' fill='#e8c96a'/></svg>"""
 
 UI = {
  "pt": dict(site="Números da Fonte", tag="A Fonte fala através de tudo. Escuta o que esse número veio te dizer.",
@@ -406,14 +478,18 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{esc(canon)}">
 <meta property="og:locale" content="{'pt_BR' if lang=='pt' else 'es'}"><meta property="og:site_name" content="Números da Fonte">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
+<meta name="theme-color" content="#faf5ec">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 {('<script type="application/ld+json">'+json.dumps(extra_ld,ensure_ascii=False)+'</script>') if extra_ld else ''}
 </head>
 <body>
-<header class="site"><a class="logo" href="{url_for(lang,'home')}">Números <span>da Fonte</span></a>
-<nav class="lang"><a href="{url_for('pt','home')}">PT</a><a href="{url_for('es','home')}">ES</a></nav></header>
+<header class="site"><a class="logo" href="{url_for(lang,'home')}"><span class="mark" aria-hidden="true"></span>Números <span class="gold">da Fonte</span></a>
+<nav class="lang"><a href="{url_for('pt','home')}"{' class="on"' if lang=='pt' else ''}>PT</a><a href="{url_for('es','home')}"{' class="on"' if lang=='es' else ''}>ES</a></nav></header>
 <main>{body}</main>
 <footer>{esc(u['foot'])}</footer>
 <script src="/assets/app.js" defer></script>
@@ -464,7 +540,7 @@ def reading_body(lang, label, digits, kind):
 <div class="tres"><div><h3>{u['conselho']}</h3><p>{esc(r['conselho'])}</p></div>
 <div><h3>{u['direcao']}</h3><p>{esc(r['direcao'])}</p></div>
 <div><h3>{u['atencao']}</h3><p>{esc(r['atencao'])}</p></div></div>
-<p><strong>{u['passo']}:</strong> {esc(r['passo'])}</p>
+<p class="passo"><strong>{u['passo']}:</strong> {esc(r['passo'])}</p>
 <p class="decl">“{esc(r['declaracao'])}”</p></article>
 <div class="actions"><button id="btn-copy" type="button">{u['copy']}</button>
 <button id="btn-share" type="button" class="ghost">{u['share']}</button>
@@ -489,7 +565,7 @@ def main():
     for lang in ("pt","es"):
         u=UI[lang]; other="es" if lang=="pt" else "pt"
         # Home: abre sem número/leitura; a leitura só aparece após buscar.
-        home_body=f"""<div class="hero"><h1>{u['site']}</h1><p class="tag">{u['tag']}</p></div>{search_block(lang)}
+        home_body=f"""<div class="hero"><p class="eyebrow">{'Consulta de los números' if lang=='es' else 'Consulta dos números'}</p><h1>{u['site']}</h1><p class="tag">{u['tag']}</p><div class="rule" aria-hidden="true"><i></i></div></div>{search_block(lang)}
 <section class="card ritual"><p class="frase">{'Escribe tu nombre. Yo te respondo.' if lang=='es' else 'Escreve teu nome. Eu te respondo.'}</p>
 <p>{'En la comunidad <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> nadie es un número más: te respondemos por tu nombre. Estamos preparando el libro de oración para guardar cada nombre con cariño, sin vender oración ni prometer resultados.' if lang=='es' else 'Na comunidade <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> ninguém é só mais um número: a gente responde pelo nome. Estamos preparando o caderno de orações para guardar cada nome com carinho, sem vender oração nem prometer resultado.'}</p></section>
 <section class="card"><h2>{'Cómo funciona' if lang=='es' else 'Como funciona'}</h2><div class="steps">
@@ -498,7 +574,7 @@ def main():
 <div>{'Haz el paso de hoy. La respuesta se vuelve vida cuando caminas.' if lang=='es' else 'Faça o passo de hoje. A resposta vira vida quando você caminha.'}</div>
 </div></section>
 <section class="card" id="recentes" hidden></section>
-<p style="text-align:center"><a href="{url_for(lang,'numero','369')}">{'369 — os números sagrados' if lang=='pt' else '369 — los números sagrados'}</a> ·
+<p class="home-links"><a href="{url_for(lang,'numero','369')}">{'369 — os números sagrados' if lang=='pt' else '369 — los números sagrados'}</a> ·
 <a href="{url_for(lang,'numeros')}">{u['numbers']}</a> ·
 <a href="{url_for(lang,'horas')}">{u['hours']}</a> ·
 <a href="{url_for(lang,'nome')}">{u['tab_name']}</a></p>"""
@@ -516,7 +592,7 @@ def main():
           if lang=="es" else
           '<section class="card ritual"><p class="frase">Escreve teu nome. Eu te respondo.</p>'
           '<p>Teu nome tem um número e uma força. Na comunidade <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> a gente responde pelo nome, e estamos preparando o caderno de orações para guardar cada nome com carinho.</p></section>')
-        body=f"<h1 style='text-align:center'>{u['tab_name']}</h1>{search_block(lang)}{ritual}"
+        body=f"<h1 class='page-title'>{u['tab_name']}</h1>{search_block(lang)}{ritual}"
         title="Número do nome: descubra o seu pelas letras hebraicas" if lang=="pt" else "Número del nombre: descubre el tuyo por las letras hebreas"
         desc="Digite seu nome e veja letra por letra o equivalente hebraico, a soma e a raiz. Simples e direto." if lang=="pt" else "Escribe tu nombre y mira letra por letra el equivalente hebreo, la suma y la raíz. Simple y directo."
         write_page(p,page(lang,p,title,desc,body,url_for(other,"nome"))); urls.append(p)
@@ -549,13 +625,13 @@ def main():
         # Índices
         p=url_for(lang,"numeros")
         grid="".join(f'<a href="{url_for(lang,"numero",str(n))}">{n}</a>' for n in range(1000))
-        body=f"<h1 style='text-align:center'>{u['numbers']} 0–999</h1><div class='grid'>{grid}</div>"
+        body=f"<h1 class='page-title'>{u['numbers']} 0–999</h1><div class='grid'>{grid}</div>"
         title="Todos os números de 0 a 999 — significado | Números da Fonte" if lang=="pt" else "Todos los números del 0 al 999 — significado | Números de la Fuente"
         desc="Índice completo dos números de 0 a 999, cada um com sua leitura direta e simples." if lang=="pt" else "Índice completo de los números del 0 al 999, cada uno con su lectura directa y simple."
         write_page(p,page(lang,p,title,desc,body,url_for(other,"numeros"))); urls.append(p)
         p=url_for(lang,"horas")
         grid="".join(f'<a href="{url_for(lang,"hora",h)}">{h}</a>' for h in hours_list())
-        body=f"<h1 style='text-align:center'>{u['hours']}</h1><div class='grid'>{grid}</div>"
+        body=f"<h1 class='page-title'>{u['hours']}</h1><div class='grid'>{grid}</div>"
         title="Horas iguais e espelhadas — significado | Números da Fonte" if lang=="pt" else "Horas iguales y espejo — significado | Números de la Fuente"
         desc="Todas as horas iguais e espelhadas, de 00:00 a 23:32, com leitura direta e simples." if lang=="pt" else "Todas las horas iguales y espejo, de 00:00 a 23:32, con lectura directa y simple."
         write_page(p,page(lang,p,title,desc,body,url_for(other,"horas"))); urls.append(p)
