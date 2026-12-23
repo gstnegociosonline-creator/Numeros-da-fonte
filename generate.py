@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 BASE_URL = os.environ.get("BASE_URL", "https://numeros-da-fonte.pages.dev").rstrip("/")
 TODAY = os.environ.get("BUILD_DATE", "2026-12-23")
-ASSET_V = "20261223-sans"  # versiona CSS/JS para furar cache antigo
+ASSET_V = "20261223-suave"  # versiona CSS/JS para furar cache antigo
 
 # Cada algarismo: tema, fase, dom, sombra, cuidar, fazer, soltar,
 # conselho, direção, atenção, passo de hoje, declaração.
@@ -216,7 +216,7 @@ color-scheme:light dark;
 --ritual1:#100c06;--ritual2:#0b0804;--ritual-line:#4a3a1e;--ritual-ink:#f2e7cd;--ritual-gold:#eec96e}}
 *{box-sizing:border-box}
 html{font-size:18px;scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);color:var(--body);line-height:1.72;
+body{margin:0;font-family:var(--sans);color:var(--body);line-height:1.78;
 background:radial-gradient(1100px 480px at 50% -160px,var(--glow),transparent 62%),linear-gradient(180deg,var(--bg1),var(--bg2) 320px);min-height:100vh}
 ::selection{background:var(--sel);color:var(--ink)}
 a{color:var(--gold-deep);text-decoration-color:rgba(138,95,0,.4);text-underline-offset:3px;transition:color .18s ease}
@@ -227,12 +227,12 @@ header.site{max-width:880px;margin:auto;padding:18px 22px 6px;display:flex;justi
 .logo .mark{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold-soft);position:relative}
 .logo .mark::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--gold-soft)}
 .lang{display:flex;gap:2px;background:var(--track);border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang{flex:none}.lang a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:600;letter-spacing:.06em;color:var(--muted);min-height:42px;display:inline-flex;align-items:center}
+.lang{flex:none}.lang a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:600;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
 .lang a.on{background:var(--active-bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold-soft),0 1px 5px rgba(0,0,0,.18)}
 main{max-width:720px;margin:auto;padding:14px 22px 64px}
 .hero{text-align:center;padding:26px 0 8px}
 .eyebrow{margin:0 0 10px;font-size:.78rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-.hero h1{font-family:var(--sans);font-weight:800;font-size:clamp(1.55rem,7vw,2.6rem);letter-spacing:-.025em;line-height:1.12;margin:0;color:var(--ink);white-space:nowrap}
+.hero h1{font-family:var(--sans);font-weight:700;font-size:clamp(1.55rem,7vw,2.6rem);letter-spacing:-.025em;line-height:1.12;margin:0;color:var(--ink);white-space:nowrap}
 .tag{font-family:var(--sans);font-weight:500;font-size:1.12rem;line-height:1.55;color:var(--muted);max-width:30em;margin:14px auto 0;text-wrap:balance}
 .rule{display:flex;align-items:center;gap:12px;max-width:220px;margin:22px auto 4px;color:var(--gold-soft)}
 .rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft))}
@@ -258,7 +258,7 @@ form button[type=submit]:active{transform:translateY(0)}
 details{margin-top:16px;color:var(--muted);font-size:.96rem}
 summary{cursor:pointer;font-weight:600;color:var(--gold-deep);min-height:44px;display:flex;align-items:center}
 .ritual{text-align:center;background:linear-gradient(160deg,var(--ritual1),var(--ritual2));border-color:var(--ritual-line);color:var(--ritual-ink)}
-.ritual .frase{font-family:var(--sans);font-weight:700;font-size:1.35rem;letter-spacing:-.01em;line-height:1.35;color:var(--ritual-gold);text-wrap:balance;margin:.15em 0 .5em}
+.ritual .frase{font-family:var(--sans);font-weight:600;font-size:1.35rem;letter-spacing:-.01em;line-height:1.35;color:var(--ritual-gold);text-wrap:balance;margin:.15em 0 .5em}
 .ritual p{margin:.4em 0}
 .ritual a{color:var(--ritual-gold)}
 .steps{display:grid;gap:14px;counter-reset:passo}
@@ -269,23 +269,23 @@ summary{cursor:pointer;font-weight:600;color:var(--gold-deep);min-height:44px;di
 .home-links a{white-space:nowrap;padding:6px 2px}
 #recentes h2{margin-bottom:.3em}
 #recentes p{margin:.2em 0}
-.page-title{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;font-size:1.75rem;color:var(--ink);text-align:center;margin:.5em 0 .2em;text-wrap:balance}
-.crumb{color:var(--muted);font-size:.86rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;margin:22px 0 0;text-wrap:balance;line-height:1.7}
+.page-title{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;font-size:1.75rem;color:var(--ink);text-align:center;margin:.5em 0 .2em;text-wrap:balance}
+.crumb{color:var(--muted);font-size:.9rem;text-align:center;margin:22px 0 0;text-wrap:balance;line-height:1.7}
 .crumb a{color:var(--muted);text-decoration:none}
 .crumb a:hover{color:var(--gold-deep)}
-h1.num{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;font-size:clamp(2.7rem,12vw,4rem);line-height:1.05;text-align:center;margin:.12em 0 .05em;color:var(--ink)}
+h1.num{font-family:var(--sans);font-weight:700;letter-spacing:-.03em;font-size:clamp(2.7rem,12vw,4rem);line-height:1.05;text-align:center;margin:.12em 0 .05em;color:var(--ink)}
 h1.num::after{content:"";display:block;width:64px;height:2px;margin:16px auto 6px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent)}
-article{font-size:1.04rem}
+article{font-size:1.06rem;line-height:1.85}
 article p{margin:1.05em 0;text-wrap:pretty}
 .lead{font-family:var(--sans);font-weight:500;font-size:1.18rem;line-height:1.6;color:var(--ink);text-align:center;margin:.7em auto 1.1em;max-width:32em;text-wrap:balance}
 .tres{display:grid;grid-template-columns:1fr;gap:14px;margin:30px 0}
 @media(min-width:640px){.tres{grid-template-columns:1fr 1fr 1fr}}
 .tres div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold-soft);border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(94,70,18,.06)}
-.tres h3{margin:.05em 0 .45em;font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.tres h3{margin:.05em 0 .45em;font-size:.95rem;font-weight:600;letter-spacing:.02em;color:var(--gold)}
 .tres p{margin:0;font-size:.99rem;line-height:1.65}
 .passo{background:var(--gold-pale);border:1px solid var(--line);border-left:4px solid var(--gold-soft);border-radius:14px;padding:16px 20px}
 .passo strong{color:var(--gold-deep)}
-.decl{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.45;text-align:center;color:var(--gold-deep);margin:34px auto;max-width:30em;text-wrap:balance}
+.decl{font-family:var(--sans);font-weight:600;font-size:1.25rem;line-height:1.45;text-align:center;color:var(--gold-deep);margin:34px auto;max-width:30em;text-wrap:balance}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0}
 .actions button{min-height:50px;padding:11px 22px;border-radius:999px;cursor:pointer;font-size:.98rem;font-weight:600;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 #btn-copy{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--btn-ink);border:0;box-shadow:0 6px 16px rgba(110,76,0,.24)}
@@ -293,7 +293,7 @@ article p{margin:1.05em 0;text-wrap:pretty}
 .actions button.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
 .actions button.ghost:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
 .rel{text-align:center;color:var(--muted);font-size:.95rem;line-height:1.6;margin-top:30px}
-.rel strong{display:block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);line-height:1.6}
+.rel strong{display:block;font-size:.95rem;font-weight:600;color:var(--gold);line-height:1.6}
 .rel a{display:inline-block;margin:4px 3px;padding:5px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;line-height:1.7;transition:border-color .18s ease,background .18s ease}
 .rel a:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0;justify-content:center}
@@ -304,7 +304,6 @@ article p{margin:1.05em 0;text-wrap:pretty}
 .grid a{color:var(--body);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 4px;text-align:center;text-decoration:none;font-weight:500;transition:border-color .18s ease,background .18s ease}
 .grid a:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
 footer{max-width:720px;margin:auto;padding:26px 22px 40px;color:var(--muted);font-size:.92rem;line-height:1.65;text-align:center;border-top:1px solid var(--line)}
-footer::before{content:"";display:block;width:7px;height:7px;margin:0 auto 18px;background:var(--gold-soft);transform:rotate(45deg)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 @media(max-width:640px){
 main{padding:8px 17px 50px}header.site{padding:16px 17px 2px}
@@ -491,7 +490,7 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 {('<script type="application/ld+json">'+json.dumps(extra_ld,ensure_ascii=False)+'</script>') if extra_ld else ''}
@@ -573,7 +572,7 @@ def main():
     for lang in ("pt","es"):
         u=UI[lang]; other="es" if lang=="pt" else "pt"
         # Home: abre sem número/leitura; a leitura só aparece após buscar.
-        home_body=f"""<div class="hero"><p class="eyebrow">{'Consulta de los números' if lang=='es' else 'Consulta dos números'}</p><h1>{u['site']}</h1><p class="tag">{u['tag']}</p><div class="rule" aria-hidden="true"><i></i></div></div>{search_block(lang)}
+        home_body=f"""<div class="hero"><h1>{u['site']}</h1><p class="tag">{u['tag']}</p></div>{search_block(lang)}
 <section class="card ritual"><p class="frase">{'Escribe tu nombre. Yo te respondo.' if lang=='es' else 'Escreve teu nome. Eu te respondo.'}</p>
 <p>{'En la comunidad <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> nadie es un número más: te respondemos por tu nombre. Estamos preparando el libro de oración para guardar cada nombre con cariño, sin vender oración ni prometer resultados.' if lang=='es' else 'Na comunidade <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> ninguém é só mais um número: a gente responde pelo nome. Estamos preparando o caderno de orações para guardar cada nome com carinho, sem vender oração nem prometer resultado.'}</p></section>
 <section class="card"><h2>{'Cómo funciona' if lang=='es' else 'Como funciona'}</h2><div class="steps">
