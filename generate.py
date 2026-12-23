@@ -207,12 +207,12 @@ a{color:#8a5a00}header.site{padding:18px 20px;display:flex;justify-content:space
 .logo{font-size:1.25rem;font-weight:bold;color:var(--ink);text-decoration:none}.logo span{color:var(--gold)}
 .lang a{margin-left:10px;text-decoration:none;font-weight:bold}
 main{max-width:760px;margin:auto;padding:10px 20px 60px}
-.hero{text-align:center;padding:18px 0 4px}.hero h1{font-size:2rem;line-height:1.2;margin:.15em 0}.tag{color:var(--muted);font-style:italic;font-size:1.05rem;line-height:1.5;max-width:34em;margin:.4em auto}
+.hero{text-align:center;padding:8px 0 2px}.hero h1{font-size:clamp(1.35rem,7vw,1.9rem);line-height:1.15;margin:.1em 0;white-space:nowrap}.tag{color:var(--muted);font-style:italic;font-size:1rem;line-height:1.45;max-width:34em;margin:.3em auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 2px 14px rgba(120,90,20,.06)}
 label{font-weight:bold;display:block;margin-bottom:6px}
 input[type=text]{width:100%;font-size:1.35rem;padding:14px;min-height:58px;border:2px solid var(--gold2);border-radius:12px;background:#fffdf7}
 button{background:var(--gold);color:#fff;border:0;border-radius:12px;padding:14px 24px;min-height:54px;font-size:1.1rem;cursor:pointer;margin-top:10px;font-family:inherit}
-button:hover{background:#9a7209}.tabs{display:flex;gap:10px;justify-content:center;margin:14px 0}
+button:hover{background:#9a7209}.tabs{display:flex;gap:10px;justify-content:center;margin:10px 0 4px}
 .tabs button{background:#fff;color:var(--ink);border:2px solid var(--gold2)}.tabs button.on{background:var(--gold);color:#fff}
 h1.num{font-size:3.2rem;text-align:center;margin:.1em 0;color:var(--gold)}
 .lead{font-size:1.2rem}.crumb{color:var(--muted);font-size:.92rem}
@@ -233,7 +233,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ritual{text-align:center}.ritual .frase{font-size:1.45rem;font-style:italic;color:var(--gold)}
 .steps{display:grid;gap:12px}@media(min-width:640px){.steps{grid-template-columns:1fr 1fr 1fr}}
 .steps div{background:#fff8e6;border:1px solid var(--line);border-radius:12px;padding:14px}
-@media(max-width:640px){html{font-size:18px}main{padding:6px 16px 44px}header.site{padding:14px 16px}.hero{padding:12px 0 2px}.hero h1{font-size:1.7rem}.tag{font-size:1rem}.card{padding:18px;margin:14px 0}.tabs button{flex:1;padding:12px 8px}form button{width:100%}input[type=text]{font-size:1.2rem}.ritual .frase{font-size:1.25rem}h1.num{font-size:2.4rem}}
+@media(max-width:640px){html{font-size:18px}main{padding:2px 16px 44px}header.site{padding:10px 16px}.hero{padding:6px 0 0}.tag{font-size:.98rem}.card{padding:16px;margin:12px 0}.tabs button{flex:1;padding:12px 8px}form button{width:100%}input[type=text]{font-size:1.2rem}.ritual .frase{font-size:1.25rem}h1.num{font-size:2.4rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 """
 
