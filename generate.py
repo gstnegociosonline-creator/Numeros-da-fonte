@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 BASE_URL = os.environ.get("BASE_URL", "https://numeros-da-fonte.pages.dev").rstrip("/")
 TODAY = os.environ.get("BUILD_DATE", "2026-12-23")
-ASSET_V = "20261223-redesign"  # versiona CSS/JS para furar cache antigo
+ASSET_V = "20261223-critica"  # versiona CSS/JS para furar cache antigo
 
 # Cada algarismo: tema, fase, dom, sombra, cuidar, fazer, soltar,
 # conselho, direção, atenção, passo de hoje, declaração.
@@ -57,10 +57,6 @@ POS = {"pt":["o primeiro","o segundo","o terceiro","o quarto","o quinto"],
 
 def pattern_text(lang, label, digits):
     d = DATA[lang]; s = "".join(map(str,digits))
-    if label.replace(":","") == "369":
-        return ("Três, seis e nove andam juntos aqui: fale, cuide e solte. A voz abre, o cuidado sustenta e a mão aberta deixa ir o que pesava."
-                if lang=="pt" else
-                "Tres, seis y nueve caminan juntos aquí: habla, cuida y suelta. La voz abre, el cuidado sostiene y la mano abierta deja ir lo que pesaba.")
     if len(digits)>1 and len(set(digits))==1:
         return pick(f"rep{lang}{label}", [
             f"O {digits[0]} se repete em {label} como uma batida na porta: {d[digits[0]][2]}, e pede atenção redobrada ao mesmo ponto.",
@@ -189,7 +185,7 @@ def reading(lang, label, digits, kind="numero"):
             f"La Fuente habla a través de todo, también a través de {label}: no es suerte ni amenaza, es un llamado a despertar y actuar con amor.",
             f"Recibes la frecuencia que modulas en ti, y si {label} llamó tu ojo, detente un instante y escucha lo que tu corazón ya percibió.",
         ]))
-    # Tamanho variável: simples menor; composto/repetição/369 maior.
+    # Tamanho variável: simples menor; composto/repetição maior.
     if len(digits)==1:
         paras = [paras[0], paras[-2], paras[-1]]  # raiz + resgate + espírito
     return {
@@ -206,72 +202,83 @@ CSS = """
 --bg:#faf5ec;--surface:#fffdf8;--ink:#211a10;--body:#332a1a;--muted:#6b5b3e;
 --gold:#8a5f00;--gold-deep:#6e4c00;--gold-soft:#c9a227;--gold-pale:#f6edd8;
 --line:#e4d6b8;--radius:20px;--shadow:0 10px 34px rgba(94,70,18,.09);
+--bg1:#fbf7ef;--bg2:#faf5ec;--glow:rgba(201,162,39,.16);--track:#f1e7d2;--field:#ffffff;
+--placeholder:#8a744a;--sel:#ecd9a3;--btn1:#96690a;--btn2:#6e4c00;--btn-ink:#fff8e8;
+--ritual1:#2a2113;--ritual2:#1d160c;--ritual-line:#3a2d17;--ritual-ink:#efe4cb;--ritual-gold:#e8c96a;
+color-scheme:light dark;
 --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
 --sans:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{
+--bg:#171208;--surface:#221a10;--ink:#f8eed6;--body:#eadfc6;--muted:#c9b48c;
+--gold:#e3ba55;--gold-deep:#eec96e;--gold-soft:#c9a227;--gold-pale:#2e2412;
+--line:#4a3a1e;--shadow:0 10px 34px rgba(0,0,0,.45);
+--bg1:#1d160c;--bg2:#171208;--glow:rgba(201,162,39,.13);--track:#2a2011;--field:#1a1309;
+--placeholder:#a68f61;--sel:#5a4514;--btn1:#c9a227;--btn2:#a67c14;--btn-ink:#211a08;
+--ritual1:#100c06;--ritual2:#0b0804;--ritual-line:#4a3a1e;--ritual-ink:#f2e7cd;--ritual-gold:#eec96e}}
 *{box-sizing:border-box}
 html{font-size:18px;scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);color:var(--body);line-height:1.72;
-background:radial-gradient(1100px 480px at 50% -160px,rgba(201,162,39,.16),rgba(201,162,39,0) 62%),linear-gradient(180deg,#fbf7ef,#faf5ec 320px)}
-::selection{background:#ecd9a3;color:var(--ink)}
+background:radial-gradient(1100px 480px at 50% -160px,var(--glow),transparent 62%),linear-gradient(180deg,var(--bg1),var(--bg2) 320px);min-height:100vh}
+::selection{background:var(--sel);color:var(--ink)}
 a{color:var(--gold-deep);text-decoration-color:rgba(138,95,0,.4);text-underline-offset:3px;transition:color .18s ease}
 a:hover{color:var(--gold)}
-header.site{max-width:880px;margin:auto;padding:20px 22px 6px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.logo{display:inline-flex;align-items:center;gap:11px;font-family:var(--serif);font-size:1.42rem;font-weight:600;letter-spacing:.01em;color:var(--ink);text-decoration:none;line-height:1}
+header.site{max-width:880px;margin:auto;padding:18px 22px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;flex:none;white-space:nowrap;font-family:var(--serif);font-size:clamp(1.12rem,5.2vw,1.42rem);font-weight:600;letter-spacing:.01em;color:var(--ink);text-decoration:none;line-height:1}
 .logo .gold{color:var(--gold)}
-.logo .mark{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold-soft);position:relative}
-.logo .mark::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--gold-soft)}
-.lang{display:flex;gap:2px;background:#f1e7d2;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:600;letter-spacing:.06em;color:var(--muted);min-height:36px;display:inline-flex;align-items:center}
+.logo .mark{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold-soft);position:relative}
+.logo .mark::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--gold-soft)}
+.lang{display:flex;gap:2px;background:var(--track);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang{flex:none}.lang a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:600;letter-spacing:.06em;color:var(--muted);min-height:42px;display:inline-flex;align-items:center}
 .lang a.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 5px rgba(94,70,18,.16)}
 main{max-width:720px;margin:auto;padding:14px 22px 64px}
 .hero{text-align:center;padding:26px 0 8px}
 .eyebrow{margin:0 0 10px;font-size:.78rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,7.6vw,2.9rem);line-height:1.08;margin:0;color:var(--ink);white-space:nowrap}
-.tag{font-family:var(--serif);font-style:italic;font-size:1.28rem;line-height:1.45;color:var(--muted);max-width:30em;margin:14px auto 0}
+.tag{font-family:var(--serif);font-style:italic;font-size:1.28rem;line-height:1.45;color:var(--muted);max-width:30em;margin:14px auto 0;text-wrap:balance}
 .rule{display:flex;align-items:center;gap:12px;max-width:220px;margin:22px auto 4px;color:var(--gold-soft)}
 .rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft))}
 .rule::after{background:linear-gradient(90deg,var(--gold-soft),transparent)}
 .rule i{width:7px;height:7px;background:var(--gold-soft);transform:rotate(45deg);flex:none}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:18px 0;box-shadow:var(--shadow)}
-.card h2{font-family:var(--serif);font-size:1.55rem;font-weight:600;color:var(--ink);margin:.1em 0 .6em}
-.tabs{display:flex;gap:4px;max-width:430px;margin:22px auto 0;background:#f1e7d2;border:1px solid var(--line);border-radius:999px;padding:4px}
-.tabs button{flex:1;margin:0;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:var(--sans);font-size:1rem;font-weight:600;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.card h2{font-family:var(--serif);font-size:1.55rem;font-weight:600;color:var(--ink);margin:.1em 0 .6em;text-wrap:balance}
+.tabs{display:flex;gap:4px;max-width:430px;margin:22px auto 0;background:var(--track);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{flex:1;margin:0;min-height:46px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:var(--sans);font-size:1rem;font-weight:600;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
 .tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(94,70,18,.16)}
 #painel-numero,#painel-nome{margin-top:14px}
-label{display:block;font-weight:600;font-size:.98rem;color:var(--ink);margin-bottom:9px}
-input[type=text]{width:100%;font-family:var(--sans);font-size:1.22rem;color:var(--ink);padding:14px 16px;min-height:58px;border:1.5px solid var(--line);border-radius:14px;background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
-input[type=text]::placeholder{color:#a08c63}
+label{display:block;font-weight:600;font-size:.98rem;color:var(--ink);margin-bottom:10px;text-align:center;text-wrap:balance}
+input[type=text]{width:100%;font-family:var(--sans);font-size:1.08rem;color:var(--ink);padding:11px 16px;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);transition:border-color .18s ease,box-shadow .18s ease}
+input[type=text]::placeholder{color:var(--placeholder);letter-spacing:normal;font-size:1rem}
 input[type=text]:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
-#q{text-align:center;letter-spacing:.1em;font-size:1.35rem}
+#q{text-align:center;letter-spacing:.06em;font-size:1.12rem}
 button{font-family:var(--sans)}
-form button[type=submit]{width:100%;margin-top:14px;min-height:56px;border:0;border-radius:14px;cursor:pointer;
-background:linear-gradient(135deg,#96690a,#6e4c00);color:#fff8e8;font-size:1.08rem;font-weight:600;letter-spacing:.03em;
+form button[type=submit]{width:100%;margin-top:12px;min-height:52px;border:0;border-radius:14px;cursor:pointer;
+background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--btn-ink);font-size:1.02rem;font-weight:600;letter-spacing:.03em;
 box-shadow:0 8px 20px rgba(110,76,0,.26);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
 form button[type=submit]:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 11px 24px rgba(110,76,0,.3)}
 form button[type=submit]:active{transform:translateY(0)}
 details{margin-top:16px;color:var(--muted);font-size:.96rem}
 summary{cursor:pointer;font-weight:600;color:var(--gold-deep);min-height:44px;display:flex;align-items:center}
-.ritual{text-align:center;background:linear-gradient(160deg,#2a2113,#1d160c);border-color:#3a2d17;color:#efe4cb}
-.ritual .frase{font-family:var(--serif);font-style:italic;font-size:1.65rem;line-height:1.3;color:#e8c96a;margin:.15em 0 .5em}
+.ritual{text-align:center;background:linear-gradient(160deg,var(--ritual1),var(--ritual2));border-color:var(--ritual-line);color:var(--ritual-ink)}
+.ritual .frase{font-family:var(--serif);font-style:italic;font-size:1.65rem;line-height:1.3;color:var(--ritual-gold);text-wrap:balance;margin:.15em 0 .5em}
 .ritual p{margin:.4em 0}
-.ritual a{color:#e8c96a}
+.ritual a{color:var(--ritual-gold)}
 .steps{display:grid;gap:14px;counter-reset:passo}
 @media(min-width:640px){.steps{grid-template-columns:1fr 1fr 1fr}}
-.steps div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:.99rem}
-.steps div::before{counter-increment:passo;content:counter(passo);display:block;font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--gold-soft);line-height:1;margin-bottom:8px}
-.home-links{text-align:center;font-size:.97rem;color:var(--muted);margin:26px 0 0}
-.home-links a{white-space:nowrap}
+.steps div{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:.99rem;line-height:1.65;text-wrap:pretty}
+.steps div::before{counter-increment:passo;content:counter(passo);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1.5px solid var(--gold-soft);border-radius:50%;font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--gold);line-height:1;margin-bottom:12px}
+.home-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:.97rem;color:var(--muted);margin:28px 0 0}
+.home-links a{white-space:nowrap;padding:6px 2px}
 #recentes h2{margin-bottom:.3em}
 #recentes p{margin:.2em 0}
-.page-title{font-family:var(--serif);font-weight:600;font-size:2.1rem;color:var(--ink);text-align:center;margin:.5em 0 .2em}
-.crumb{color:var(--muted);font-size:.86rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;margin:22px 0 0}
+.page-title{font-family:var(--serif);font-weight:600;font-size:2.1rem;color:var(--ink);text-align:center;margin:.5em 0 .2em;text-wrap:balance}
+.crumb{color:var(--muted);font-size:.86rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;margin:22px 0 0;text-wrap:balance;line-height:1.7}
 .crumb a{color:var(--muted);text-decoration:none}
 .crumb a:hover{color:var(--gold-deep)}
 h1.num{font-family:var(--serif);font-weight:600;font-size:clamp(3rem,13vw,4.4rem);line-height:1.05;text-align:center;margin:.12em 0 .05em;color:var(--ink)}
 h1.num::after{content:"";display:block;width:64px;height:2px;margin:16px auto 6px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent)}
 article{font-size:1.04rem}
-article p{margin:1.05em 0}
-.lead{font-family:var(--serif);font-size:1.42rem;line-height:1.5;color:var(--ink);text-align:center;margin:.7em auto 1.1em;max-width:32em}
+article p{margin:1.05em 0;text-wrap:pretty}
+.lead{font-family:var(--serif);font-size:1.42rem;line-height:1.5;color:var(--ink);text-align:center;margin:.7em auto 1.1em;max-width:32em;text-wrap:balance}
 .tres{display:grid;grid-template-columns:1fr;gap:14px;margin:30px 0}
 @media(min-width:640px){.tres{grid-template-columns:1fr 1fr 1fr}}
 .tres div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold-soft);border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(94,70,18,.06)}
@@ -279,26 +286,26 @@ article p{margin:1.05em 0}
 .tres p{margin:0;font-size:.99rem;line-height:1.65}
 .passo{background:var(--gold-pale);border:1px solid var(--line);border-left:4px solid var(--gold-soft);border-radius:14px;padding:16px 20px}
 .passo strong{color:var(--gold-deep)}
-.decl{font-family:var(--serif);font-style:italic;font-size:1.55rem;line-height:1.4;text-align:center;color:var(--gold-deep);margin:34px auto;max-width:30em}
+.decl{font-family:var(--serif);font-style:italic;font-size:1.55rem;line-height:1.4;text-align:center;color:var(--gold-deep);margin:34px auto;max-width:30em;text-wrap:balance}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0}
 .actions button{min-height:50px;padding:11px 22px;border-radius:999px;cursor:pointer;font-size:.98rem;font-weight:600;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-#btn-copy{background:linear-gradient(135deg,#96690a,#6e4c00);color:#fff8e8;border:0;box-shadow:0 6px 16px rgba(110,76,0,.24)}
+#btn-copy{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--btn-ink);border:0;box-shadow:0 6px 16px rgba(110,76,0,.24)}
 #btn-copy:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .actions button.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
 .actions button.ghost:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
-.rel{text-align:center;color:var(--muted);font-size:.95rem;line-height:2.5}
+.rel{text-align:center;color:var(--muted);font-size:.95rem;line-height:1.6;margin-top:30px}
 .rel strong{display:block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);line-height:1.6}
-.rel a{display:inline-block;margin:2px 3px;padding:5px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;line-height:1.7;transition:border-color .18s ease,background .18s ease}
+.rel a{display:inline-block;margin:4px 3px;padding:5px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;line-height:1.7;transition:border-color .18s ease,background .18s ease}
 .rel a:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
-.chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 13px;text-align:center;font-size:.92rem;color:var(--muted);min-width:74px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0;justify-content:center}
+.chip{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:9px 13px;text-align:center;font-size:.92rem;color:var(--muted);min-width:74px}
 .chip b{font-family:var(--serif);font-size:1.65rem;font-weight:600;color:var(--gold-deep);display:block;line-height:1.15}
 #nome-resultado h3{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--ink);margin:.9em 0 .3em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:9px;margin-top:20px}
-.grid a{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 4px;text-align:center;text-decoration:none;font-weight:500;transition:border-color .18s ease,background .18s ease}
+.grid a{color:var(--body);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 4px;text-align:center;text-decoration:none;font-weight:500;transition:border-color .18s ease,background .18s ease}
 .grid a:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
 footer{max-width:720px;margin:auto;padding:26px 22px 40px;color:var(--muted);font-size:.92rem;line-height:1.65;text-align:center;border-top:1px solid var(--line)}
-footer::before{content:"";display:block;width:7px;height:7px;margin:-30px auto 20px;background:var(--gold-soft);transform:rotate(45deg)}
+footer::before{content:"";display:block;width:7px;height:7px;margin:0 auto 18px;background:var(--gold-soft);transform:rotate(45deg)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 @media(max-width:640px){
 main{padding:8px 17px 50px}header.site{padding:16px 17px 2px}
@@ -434,7 +441,7 @@ FAVICON = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect w
 
 UI = {
  "pt": dict(site="Números da Fonte", tag="A Fonte fala através de tudo. Escuta o que esse número veio te dizer.",
-   search_label="Qual número apareceu para você?", search_ph="Digite o número aqui", search_btn="Consultar",
+   search_label="Qual número apareceu?", search_ph="Digite aqui", search_btn="Consultar",
    name_label="Seu nome completo", name_ph="Ex.: Maria Silva", name_btn="Descobrir meu número",
    tab_num="Número", tab_name="Meu nome", home="Início", numbers="Números", hours="Horas iguais",
    conselho="Conselho", direcao="Direção", atencao="Atenção", passo="Faça isso hoje", repita="Repita comigo",
@@ -442,7 +449,7 @@ UI = {
    foot="Aqui ninguém te promete milagre, cura, dinheiro ou data — só conselho, direção e um passo de luz para hoje. Mente livre: a verdade não tem lado, ela revela o oculto.",
    rules="Como casamos as letras", rules_text="Cada som do nome casa com a letra hebraica equivalente: a=א (1), e=ה (5), i=י (10), o/u=ו (6), e assim por diante, até tav ת (400). O h mudo não conta. Somamos tudo: esse total é o número do nome, e a raiz mostra a força de base."),
  "es": dict(site="Números de la Fuente", tag="La Fuente habla a través de todo. Escucha lo que este número vino a decirte.",
-   search_label="¿Qué número apareció para ti?", search_ph="Escribe el número aquí", search_btn="Consultar",
+   search_label="¿Qué número apareció?", search_ph="Escribe aquí", search_btn="Consultar",
    name_label="Tu nombre completo", name_ph="Ej.: María Silva", name_btn="Descubrir mi número",
    tab_num="Número", tab_name="Mi nombre", home="Inicio", numbers="Números", hours="Horas iguales",
    conselho="Consejo", direcao="Dirección", atencao="Atención", passo="Haz esto hoy", repita="Repite conmigo",
@@ -479,7 +486,9 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{esc(canon)}">
 <meta property="og:locale" content="{'pt_BR' if lang=='pt' else 'es'}"><meta property="og:site_name" content="Números da Fonte">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
-<meta name="theme-color" content="#faf5ec">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf5ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171208">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -532,7 +541,6 @@ def reading_body(lang, label, digits, kind):
              (url_for(lang,"horas"), u["hours"])]
         crumb=f'<p class="crumb"><a href="{url_for(lang,"home")}">{u["home"]}</a> › <a href="{url_for(lang,"horas")}">{u["hours"]}</a> › {label}</p>'
     rel.append((url_for(lang,"nome"), u["tab_name"]))
-    rel.append((url_for(lang,"numero","369"), "369"))
     if kind=="numero": rel.append((url_for(lang,"horas"), u["hours"]))
     seen=set(); rel=[x for x in rel if not (x[0] in seen or seen.add(x[0]))]
     rel_html=" ".join(f'<a href="{h}">{esc(t)}</a>' for h,t in rel)
@@ -575,8 +583,7 @@ def main():
 <div>{'Haz el paso de hoy. La respuesta se vuelve vida cuando caminas.' if lang=='es' else 'Faça o passo de hoje. A resposta vira vida quando você caminha.'}</div>
 </div></section>
 <section class="card" id="recentes" hidden></section>
-<p class="home-links"><a href="{url_for(lang,'numero','369')}">{'369 — os números sagrados' if lang=='pt' else '369 — los números sagrados'}</a> ·
-<a href="{url_for(lang,'numeros')}">{u['numbers']}</a> ·
+<p class="home-links"><a href="{url_for(lang,'numeros')}">{u['numbers']}</a> ·
 <a href="{url_for(lang,'horas')}">{u['hours']}</a> ·
 <a href="{url_for(lang,'nome')}">{u['tab_name']}</a></p>"""
         title = "Números da Fonte — significado dos números e horas iguais" if lang=="pt" else "Números de la Fuente — significado de los números y horas iguales"
@@ -637,7 +644,7 @@ def main():
         desc="Todas as horas iguais e espelhadas, de 00:00 a 23:32, com leitura direta e simples." if lang=="pt" else "Todas las horas iguales y espejo, de 00:00 a 23:32, con lectura directa y simple."
         write_page(p,page(lang,p,title,desc,body,url_for(other,"horas"))); urls.append(p)
     # 404, robots, sitemap
-    body404=("<div class='hero'><h1>369</h1><p class='tag'>A Fonte fala através de tudo. Escuta o que esse número veio te dizer.</p></div>"
+    body404=("<div class='hero'><h1>404</h1><p class='tag'>A Fonte fala através de tudo. Escuta o que esse número veio te dizer.</p></div>"
              "<p style='text-align:center'>Esta página não apareceu para você — mas o seu número pode estar aqui:</p>"
              + search_block("pt") +
              "<p style='text-align:center'><a href='/'>Voltar ao início</a> · <a href='/es/'>Volver al inicio</a></p>")
