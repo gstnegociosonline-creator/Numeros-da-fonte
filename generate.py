@@ -11,7 +11,7 @@ DIST = ROOT / "dist"
 BASE_URL = os.environ.get("BASE_URL", "https://numeros-da-fonte.pages.dev").rstrip("/")
 TODAY = os.environ.get("BUILD_DATE", "2026-12-23")
 YT_URL = "https://www.youtube.com/@jesus.te.responde"
-ASSET_V = "20261223-livro"  # versiona CSS/JS para furar cache antigo
+ASSET_V = "20261223-livro-comunidade"  # versiona CSS/JS para furar cache antigo
 
 # Cada algarismo: tema, fase, dom, sombra, cuidar, fazer, soltar,
 # conselho, direção, atenção, passo de hoje, declaração.
@@ -516,7 +516,6 @@ if(typeof document!=='undefined'){
           fecho:'Como a Fonte me serve, eu te sirvo.',
           canal:'Na comunidade <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> a gente continua respondendo pelo nome.',
           outroNome:'Guardar outro nome',
-          pessoal:'Teu pedido pessoal ficou guardado com carinho. Te chamamos pelo contato que deixaste antes de qualquer passo — sem compromisso e sem pressa. Enquanto isso, teu nome já está no livro e oro por ti junto com a comunidade, três vezes ao dia.',
           risco:'E escuta: se a dor apertar forte, procura agora alguém perto de ti ou a emergência da tua cidade. Pedir ajuda também é fé em movimento.'},
         es:{guardando:'Guardando…',erro:'No pude guardarlo ahora. Respira e inténtalo de nuevo en unos instantes — tu nombre importa.',
           titulo:function(n){return n+', tu nombre entró en el libro.';},
@@ -534,7 +533,6 @@ if(typeof document!=='undefined'){
           fecho:'Como la Fuente me sirve, yo te sirvo.',
           canal:'En la comunidad <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> seguimos respondiendo por tu nombre.',
           outroNome:'Guardar otro nombre',
-          pessoal:'Tu pedido personal quedó guardado con cariño. Te llamamos por el contacto que dejaste antes de cualquier paso — sin compromiso y sin prisa. Mientras tanto, tu nombre ya está en el libro y oro por ti junto con la comunidad, tres veces al día.',
           risco:'Y escucha: si el dolor aprieta fuerte, busca ahora a alguien cerca de ti o la emergencia de tu ciudad. Pedir ayuda también es fe en movimiento.'},
         en:{guardando:'Keeping…',erro:'I could not keep it just now. Breathe and try again in a moment — your name matters.',
           titulo:function(n){return n+', your name is in the book.';},
@@ -552,7 +550,6 @@ if(typeof document!=='undefined'){
           fecho:'As the Source serves me, I serve you.',
           canal:'In the <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> community we keep answering by name.',
           outroNome:'Keep another name',
-          pessoal:'Your personal request is kept with care. We will reach out through the contact you left before any next step — with no commitment and no hurry. Meanwhile, your name is already in the book and I pray for you together with the community, three times a day.',
           risco:'And listen: if the pain presses hard, reach out now to someone near you or your local emergency line. Asking for help is also faith in motion.'}
       };
       var w=W[Llang]||W.pt;
@@ -567,14 +564,11 @@ if(typeof document!=='undefined'){
         var area=areaEl?areaEl.value:'';
         var pedido=document.getElementById('livro-pedido').value.trim();
         var pub=lf.querySelector('input[name=publico]').checked;
-        var tipoEl=lf.querySelector('input[name=tipo]:checked');
-        var tipo=tipoEl?tipoEl.value:'comunidade';
-        var contato=document.getElementById('livro-contato').value.trim();
         var hp=lf.querySelector('input[name=site]').value;
         var btn=document.getElementById('livro-btn');
         btn.disabled=true; var btnTxt=btn.textContent; btn.textContent=w.guardando;
         fetch('/api/livro',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({nome:nome,por_quem:quem,area:area,pedido:pedido,publico:pub?1:0,lang:Llang,tipo:tipo,contato:contato,site:hp})})
+          body:JSON.stringify({nome:nome,por_quem:quem,area:area,pedido:pedido,publico:pub?1:0,lang:Llang,tipo:'comunidade',contato:'',site:hp})})
         .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
         .then(function(){
           var calc=calculateName(nome,Llang==='es'?'es':'pt');
@@ -585,7 +579,6 @@ if(typeof document!=='undefined'){
           var html='<h2>'+escHtml(w.titulo(firstName(nome)))+'</h2>'
             +'<p>'+w.orando+'</p>'
             +(quem?'<p>'+escHtml(w.orandoQuem(firstName(quem)))+'</p>':'')
-            +(tipo==='pessoal'?'<p>'+w.pessoal+'</p>':'')
             +(area&&w.area[area]?'<p>'+w.area[area]+'</p>':'')
             +(rootInfo?'<p class="num-nome">'+w.numero(calc.total,calc.root,rootInfo[0])+'</p>'
               +'<p>'+w.passo(rootInfo[1])+'</p>'
@@ -606,12 +599,6 @@ if(typeof document!=='undefined'){
           btn.disabled=false; btn.textContent=btnTxt;
           var box=document.getElementById('livro-bemvinda');
           box.innerHTML='<p class="erro">'+w.erro+'</p>'; box.hidden=false;
-        });
-      });
-      lf.querySelectorAll('input[name=tipo]').forEach(function(r){
-        r.addEventListener('change',function(){
-          document.getElementById('livro-contato-wrap').hidden=
-            lf.querySelector('input[name=tipo]:checked').value!=='pessoal';
         });
       });
       function loadNames(){
@@ -800,6 +787,10 @@ def hours_list():
 
 
 # ---------- Livro de Orações ----------
+# Pedido pessoal/pago RESERVADO (Gustavo, 2026-12-23): strings tipo_pes/contato e
+# backend (tipo/contato/pagamento, admin) ficam guardados, mas nada é oferecido na
+# experiência pública — só o livro da comunidade, gratuito. Reativar = voltar o card
+# em livro_body + textos no JS.
 AREAS = ["familia","saude","trabalho","paz","protecao","outro"]
 LIVRO = {
  "pt": dict(path="/livro/", alt="/es/libro/",
@@ -814,7 +805,7 @@ LIVRO = {
    consent="Podem mostrar só meu primeiro nome na página, para outras pessoas orarem junto.",
    consent_hint="O pedido nunca aparece.",
    btn="Guardar meu nome no livro",
-   priv="Teu nome e teu pedido ficam só entre nós. Não vendemos oração e não prometemos resultado — só presença, oração e resposta pelo teu nome.",
+   priv="Teu nome e teu pedido ficam só entre nós. Não prometemos resultado — só presença, oração e resposta pelo teu nome.",
    urgencia="Se hoje o peso estiver grande demais para carregar sozinha, fala agora com alguém perto de ti — uma pessoa de confiança, um serviço de saúde, a emergência da tua cidade. A oração caminha junto; ela não substitui a mão estendida aí do teu lado.",
    intro="Três vezes ao dia, paro e oro pelos nomes deste livro — cada nome chamado com carinho, um por um.",
    tipo="Como queres entrar?", tipo_hint="(escolhe um caminho)",
@@ -842,7 +833,7 @@ LIVRO = {
    consent="Pueden mostrar solo mi primer nombre en la página, para que otras personas oren conmigo.",
    consent_hint="El pedido nunca aparece.",
    btn="Guardar mi nombre en el libro",
-   priv="Tu nombre y tu pedido quedan solo entre nosotros. No vendemos oración y no prometemos resultados — solo presencia, oración y respuesta por tu nombre.",
+   priv="Tu nombre y tu pedido quedan solo entre nosotros. No prometemos resultados — solo presencia, oración y respuesta por tu nombre.",
    urgencia="Si hoy el peso es demasiado grande para cargarlo sola, habla ahora con alguien cerca de ti — una persona de confianza, un servicio de salud, la emergencia de tu ciudad. La oración camina contigo; no reemplaza la mano extendida a tu lado.",
    intro="Tres veces al día me detengo y oro por los nombres de este libro — cada nombre llamado con cariño, uno por uno.",
    tipo="¿Cómo quieres entrar?", tipo_hint="(elige un camino)",
@@ -870,7 +861,7 @@ LIVRO = {
    consent="You may show only my first name on this page, so others can pray with me.",
    consent_hint="Your request never appears.",
    btn="Keep my name in the book",
-   priv="Your name and your request stay just between us. We do not sell prayer and we do not promise results — only presence, prayer, and an answer by your name.",
+   priv="Your name and your request stay just between us. We do not promise results — only presence, prayer, and an answer by your name.",
    urgencia="If today the weight is too much to carry alone, please talk now to someone near you — a person you trust, a health service, your local emergency line. Prayer walks with you; it does not replace the hand reaching out beside you.",
    intro="Three times a day I stop and pray for the names in this book — each name called with care, one by one.",
    tipo="How would you like to enter?", tipo_hint="(choose one path)",
@@ -908,17 +899,6 @@ def livro_body(lang):
 <label class="flabel" for="livro-pedido">{esc(L['pedido'])} <span class="hint">{esc(L['pedido_hint'])}</span></label>
 <textarea id="livro-pedido" name="pedido" maxlength="600" rows="3" placeholder="{esc(L['pedido_ph'])}"></textarea>
 <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="flabel">{esc(L['tipo'])} <span class="hint">{esc(L['tipo_hint'])}</span></label>
-<div class="tipos">
-<label class="tipo"><input type="radio" name="tipo" value="comunidade" checked>
-<span class="tipo-t">{esc(L['tipo_com'])}</span><span class="tipo-p">{esc(L['tipo_com_p'])}</span></label>
-<label class="tipo"><input type="radio" name="tipo" value="pessoal">
-<span class="tipo-t">{esc(L['tipo_pes'])}</span><span class="tipo-p">{esc(L['tipo_pes_p'])}</span></label>
-</div>
-<div id="livro-contato-wrap" hidden>
-<label class="flabel" for="livro-contato">{esc(L['contato'])} <span class="hint">{esc(L['contato_hint'])}</span></label>
-<input type="text" id="livro-contato" name="contato" maxlength="120" placeholder="{esc(L['contato_ph'])}" autocomplete="off">
-</div>
 <label class="consent"><input type="checkbox" name="publico" value="1"><span>{esc(L['consent'])} <span class="hint">{esc(L['consent_hint'])}</span></span></label>
 <button type="submit" id="livro-btn">{esc(L['btn'])}</button>
 <p class="priv">{esc(L['priv'])}</p>
