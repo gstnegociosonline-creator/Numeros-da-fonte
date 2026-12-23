@@ -207,8 +207,7 @@ a{color:#8a5a00}header.site{padding:18px 20px;display:flex;justify-content:space
 .logo{font-size:1.25rem;font-weight:bold;color:var(--ink);text-decoration:none}.logo span{color:var(--gold)}
 .lang a{margin-left:10px;text-decoration:none;font-weight:bold}
 main{max-width:760px;margin:auto;padding:10px 20px 60px}
-.hero{text-align:center;padding:28px 0 8px}.hero h1{font-size:2.6rem;margin:.2em 0}.tag{color:var(--muted);font-style:italic}
-.big369{font-size:3rem;letter-spacing:.35em;color:var(--gold);text-align:center;margin:10px 0 0}
+.hero{text-align:center;padding:18px 0 4px}.hero h1{font-size:2rem;line-height:1.2;margin:.15em 0}.tag{color:var(--muted);font-style:italic;font-size:1.05rem;line-height:1.5;max-width:34em;margin:.4em auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 2px 14px rgba(120,90,20,.06)}
 label{font-weight:bold;display:block;margin-bottom:6px}
 input[type=text]{width:100%;font-size:1.35rem;padding:14px;min-height:58px;border:2px solid var(--gold2);border-radius:12px;background:#fffdf7}
@@ -234,6 +233,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ritual{text-align:center}.ritual .frase{font-size:1.45rem;font-style:italic;color:var(--gold)}
 .steps{display:grid;gap:12px}@media(min-width:640px){.steps{grid-template-columns:1fr 1fr 1fr}}
 .steps div{background:#fff8e6;border:1px solid var(--line);border-radius:12px;padding:14px}
+@media(max-width:640px){html{font-size:18px}main{padding:6px 16px 44px}header.site{padding:14px 16px}.hero{padding:12px 0 2px}.hero h1{font-size:1.7rem}.tag{font-size:1rem}.card{padding:18px;margin:14px 0}.tabs button{flex:1;padding:12px 8px}form button{width:100%}input[type=text]{font-size:1.2rem}.ritual .frase{font-size:1.25rem}h1.num{font-size:2.4rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 """
 
@@ -361,7 +361,7 @@ FAVICON = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect w
 
 UI = {
  "pt": dict(site="Números da Fonte", tag="A Fonte fala através de tudo. Escuta o que esse número veio te dizer.",
-   search_label="Qual número apareceu para você?", search_ph="Ex.: 111, 369 ou 11:11", search_btn="Consultar",
+   search_label="Qual número apareceu para você?", search_ph="Digite o número aqui", search_btn="Consultar",
    name_label="Seu nome completo", name_ph="Ex.: Maria Silva", name_btn="Descobrir meu número",
    tab_num="Número", tab_name="Meu nome", home="Início", numbers="Números", hours="Horas iguais",
    conselho="Conselho", direcao="Direção", atencao="Atenção", passo="Faça isso hoje", repita="Repita comigo",
@@ -369,7 +369,7 @@ UI = {
    foot="Aqui ninguém te promete milagre, cura, dinheiro ou data — só conselho, direção e um passo de luz para hoje. Mente livre: a verdade não tem lado, ela revela o oculto.",
    rules="Como casamos as letras", rules_text="Cada som do nome casa com a letra hebraica equivalente: a=א (1), e=ה (5), i=י (10), o/u=ו (6), e assim por diante, até tav ת (400). O h mudo não conta. Somamos tudo: esse total é o número do nome, e a raiz mostra a força de base."),
  "es": dict(site="Números de la Fuente", tag="La Fuente habla a través de todo. Escucha lo que este número vino a decirte.",
-   search_label="¿Qué número apareció para ti?", search_ph="Ej.: 111, 369 u 11:11", search_btn="Consultar",
+   search_label="¿Qué número apareció para ti?", search_ph="Escribe el número aquí", search_btn="Consultar",
    name_label="Tu nombre completo", name_ph="Ej.: María Silva", name_btn="Descubrir mi número",
    tab_num="Número", tab_name="Mi nombre", home="Inicio", numbers="Números", hours="Horas iguales",
    conselho="Consejo", direcao="Dirección", atencao="Atención", passo="Haz esto hoy", repita="Repite conmigo",
@@ -488,22 +488,18 @@ def main():
     urls=[]
     for lang in ("pt","es"):
         u=UI[lang]; other="es" if lang=="pt" else "pt"
-        # Home
-        r369=reading(lang,"369",[3,6,9])
-        home_body=f"""<div class="hero"><h1>{u['site']}</h1><p class="tag">{u['tag']}</p>
-<p class="big369">3 · 6 · 9</p></div>{search_block(lang)}
-<section class="card"><h2>369</h2><p class="lead">{esc(r369['lead'])}</p>
-<p>{esc(r369['paras'][0])}</p>
-<p><a href="{url_for(lang,'numero','369')}">{'Ler o 369 inteiro' if lang=='pt' else 'Leer el 369 entero'} →</a></p></section>
+        # Home: abre sem número/leitura; a leitura só aparece após buscar.
+        home_body=f"""<div class="hero"><h1>{u['site']}</h1><p class="tag">{u['tag']}</p></div>{search_block(lang)}
 <section class="card ritual"><p class="frase">{'Escribe tu nombre. Yo te respondo.' if lang=='es' else 'Escreve teu nome. Eu te respondo.'}</p>
 <p>{'En la comunidad <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> nadie es un número más: te respondemos por tu nombre. Estamos preparando el libro de oración para guardar cada nombre con cariño, sin vender oración ni prometer resultados.' if lang=='es' else 'Na comunidade <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> ninguém é só mais um número: a gente responde pelo nome. Estamos preparando o caderno de orações para guardar cada nome com carinho, sem vender oração nem prometer resultado.'}</p></section>
 <section class="card"><h2>{'Cómo funciona' if lang=='es' else 'Como funciona'}</h2><div class="steps">
-<div><strong>1.</strong> {'El número apareció para ti: en el reloj, en una placa, en un sueño.' if lang=='es' else 'O número apareceu para você: no relógio, numa placa, num sonho.'}</div>
-<div><strong>2.</strong> {'Lee el consejo, la dirección y la atención, sin prisa y sin miedo.' if lang=='es' else 'Leia o conselho, a direção e a atenção, sem pressa e sem medo.'}</div>
-<div><strong>3.</strong> {'Haz el paso de hoy. La respuesta se vuelve vida cuando caminas.' if lang=='es' else 'Faça o passo de hoje. A resposta vira vida quando você caminha.'}</div>
+<div>{'El número apareció para ti: en el reloj, en una placa, en un sueño.' if lang=='es' else 'O número apareceu para você: no relógio, numa placa, num sonho.'}</div>
+<div>{'Lee el consejo, la dirección y la atención, sin prisa y sin miedo.' if lang=='es' else 'Leia o conselho, a direção e a atenção, sem pressa e sem medo.'}</div>
+<div>{'Haz el paso de hoy. La respuesta se vuelve vida cuando caminas.' if lang=='es' else 'Faça o passo de hoje. A resposta vira vida quando você caminha.'}</div>
 </div></section>
 <section class="card" id="recentes" hidden></section>
-<p style="text-align:center"><a href="{url_for(lang,'numeros')}">{u['numbers']} 0–999</a> ·
+<p style="text-align:center"><a href="{url_for(lang,'numero','369')}">{'369 — os números sagrados' if lang=='pt' else '369 — los números sagrados'}</a> ·
+<a href="{url_for(lang,'numeros')}">{u['numbers']}</a> ·
 <a href="{url_for(lang,'horas')}">{u['hours']}</a> ·
 <a href="{url_for(lang,'nome')}">{u['tab_name']}</a></p>"""
         title = "Números da Fonte — significado dos números e horas iguais" if lang=="pt" else "Números de la Fuente — significado de los números y horas iguales"
