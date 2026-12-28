@@ -200,27 +200,24 @@ def reading(lang, label, digits, kind="numero"):
 
 CSS = """
 :root{
---bg:#faf5ec;--surface:#fffdf8;--ink:#211a10;--body:#332a1a;--muted:#6b5b3e;
---gold:#8a5f00;--gold-deep:#6e4c00;--gold-soft:#c9a227;--gold-pale:#f6edd8;
---line:#e4d6b8;--radius:20px;--shadow:0 10px 34px rgba(94,70,18,.09);
---bg1:#fbf7ef;--bg2:#faf5ec;--glow:rgba(201,162,39,.16);--track:#f1e7d2;--field:#ffffff;
---placeholder:#8a744a;--sel:#ecd9a3;--btn1:#e0ac2e;--btn2:#bd8514;--btn-ink:#241a05;--active-bg:#fffdf8;
---ritual1:#2a2113;--ritual2:#1d160c;--ritual-line:#3a2d17;--ritual-ink:#efe4cb;--ritual-gold:#e8c96a;
-color-scheme:light dark;
+--bg:#0b2a52;--surface:rgba(255,255,255,.06);--ink:#eaf2ff;--body:#c7dcf7;--muted:#9fc3ee;
+--gold:#f0c94f;--gold-deep:#f0c94f;--gold-soft:#c9a227;--gold-pale:rgba(240,201,79,.12);
+--line:rgba(159,195,238,.35);--radius:20px;--shadow:0 10px 34px rgba(0,0,0,.35);
+--bg1:#071a33;--bg2:#103a6b;--glow:rgba(240,201,79,.12);--track:rgba(255,255,255,.07);--field:rgba(255,255,255,.08);
+--placeholder:#9fc3ee;--sel:rgba(240,201,79,.35);--btn1:#f0c94f;--btn2:#d9a92b;--btn-ink:#071a33;--active-bg:rgba(255,255,255,.14);
+--ritual1:#051226;--ritual2:#071a33;--ritual-line:rgba(240,201,79,.35);--ritual-ink:#eaf2ff;--ritual-gold:#f0c94f;
+color-scheme:dark;
 --sans:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 @media(prefers-color-scheme:dark){:root{
---bg:#171208;--surface:#221a10;--ink:#f8eed6;--body:#eadfc6;--muted:#c9b48c;
---gold:#e3ba55;--gold-deep:#eec96e;--gold-soft:#c9a227;--gold-pale:#2e2412;
---line:#4a3a1e;--shadow:0 10px 34px rgba(0,0,0,.45);
---bg1:#1d160c;--bg2:#171208;--glow:rgba(201,162,39,.13);--track:#2a2011;--field:#1a1309;
---placeholder:#a68f61;--sel:#5a4514;--btn1:#f0c94f;--btn2:#d9a92b;--btn-ink:#241a05;--active-bg:#453311;
---ritual1:#100c06;--ritual2:#0b0804;--ritual-line:#4a3a1e;--ritual-ink:#f2e7cd;--ritual-gold:#eec96e}}
+--bg:#071a33;--bg1:#04101f;--bg2:#0b2a52;--glow:rgba(240,201,79,.10);
+--surface:rgba(255,255,255,.05);--field:rgba(255,255,255,.07);--track:rgba(255,255,255,.06);
+--shadow:0 10px 34px rgba(0,0,0,.5);--active-bg:rgba(255,255,255,.12)}}
 *{box-sizing:border-box}
 html{font-size:18px;scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);color:var(--body);line-height:1.78;
-background:radial-gradient(1100px 480px at 50% -160px,var(--glow),transparent 62%),linear-gradient(180deg,var(--bg1),var(--bg2) 320px);min-height:100vh}
+background:radial-gradient(1100px 480px at 50% -160px,var(--glow),transparent 62%),linear-gradient(180deg,var(--bg1),var(--bg) 45%,var(--bg2));min-height:100vh}
 ::selection{background:var(--sel);color:var(--ink)}
-a{color:var(--gold-deep);text-decoration-color:rgba(138,95,0,.4);text-underline-offset:3px;transition:color .18s ease}
+a{color:var(--gold-deep);text-decoration-color:rgba(240,201,79,.45);text-underline-offset:3px;transition:color .18s ease}
 a:hover{color:var(--gold)}
 header.site{max-width:880px;margin:auto;padding:18px 22px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{display:inline-flex;align-items:center;gap:10px;flex:none;white-space:nowrap;font-family:var(--sans);font-size:clamp(1.05rem,4.8vw,1.3rem);font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;line-height:1}
@@ -247,13 +244,13 @@ main{max-width:720px;margin:auto;padding:14px 22px 64px}
 label{display:block;font-weight:600;font-size:.98rem;color:var(--ink);margin-bottom:10px;text-align:center;text-wrap:balance}
 input[type=text]{width:100%;font-family:var(--sans);font-size:1.08rem;color:var(--ink);padding:11px 16px;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);transition:border-color .18s ease,box-shadow .18s ease}
 input[type=text]::placeholder{color:var(--placeholder);letter-spacing:normal;font-size:1rem}
-input[type=text]:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+input[type=text]:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 4px rgba(240,201,79,.25)}
 #q{text-align:center;letter-spacing:.06em;font-size:1.12rem}
 button{font-family:var(--sans)}
 form button[type=submit]{width:100%;margin-top:12px;min-height:52px;border:0;border-radius:14px;cursor:pointer;
 background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--btn-ink);font-size:1.02rem;font-weight:600;letter-spacing:.03em;
-box-shadow:0 8px 20px rgba(110,76,0,.26);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
-form button[type=submit]:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 11px 24px rgba(110,76,0,.3)}
+box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+form button[type=submit]:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 11px 24px rgba(0,0,0,.4)}
 form button[type=submit]:active{transform:translateY(0)}
 details{margin-top:16px;color:var(--muted);font-size:.96rem}
 summary{cursor:pointer;font-weight:600;color:var(--gold-deep);min-height:44px;display:flex;align-items:center}
@@ -280,7 +277,7 @@ article p{margin:1.05em 0;text-wrap:pretty}
 .lead{font-family:var(--sans);font-weight:500;font-size:1.18rem;line-height:1.6;color:var(--ink);text-align:center;margin:.7em auto 1.1em;max-width:32em;text-wrap:balance}
 .tres{display:grid;grid-template-columns:1fr;gap:14px;margin:30px 0}
 @media(min-width:640px){.tres{grid-template-columns:1fr 1fr 1fr}}
-.tres div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold-soft);border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(94,70,18,.06)}
+.tres div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold-soft);border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .tres h3{margin:.05em 0 .45em;font-size:.95rem;font-weight:600;letter-spacing:.02em;color:var(--gold)}
 .tres p{margin:0;font-size:.99rem;line-height:1.65}
 .passo{background:var(--gold-pale);border:1px solid var(--line);border-left:4px solid var(--gold-soft);border-radius:14px;padding:16px 20px}
@@ -288,7 +285,7 @@ article p{margin:1.05em 0;text-wrap:pretty}
 .decl{font-family:var(--sans);font-weight:600;font-size:1.25rem;line-height:1.45;text-align:center;color:var(--gold-deep);margin:34px auto;max-width:30em;text-wrap:balance}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0}
 .actions button{min-height:50px;padding:11px 22px;border-radius:999px;cursor:pointer;font-size:.98rem;font-weight:600;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-#btn-copy{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--btn-ink);border:0;box-shadow:0 6px 16px rgba(110,76,0,.24)}
+#btn-copy{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--btn-ink);border:0;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 #btn-copy:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .actions button.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
 .actions button.ghost:hover{border-color:var(--gold-soft);background:var(--gold-pale)}
@@ -331,7 +328,7 @@ main{padding:8px 17px 50px}header.site{padding:16px 17px 2px}
 #livro-form .flabel:first-of-type{margin-top:2px}
 textarea{width:100%;font-family:var(--sans);font-size:1.05rem;line-height:1.6;color:var(--ink);padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);resize:vertical;min-height:96px}
 textarea::placeholder{color:var(--placeholder)}
-textarea:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+textarea:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 4px rgba(240,201,79,.25)}
 .areas{display:flex;flex-wrap:wrap;gap:9px}
 .area{margin:0;cursor:pointer}
 .area input{position:absolute;opacity:0;width:1px;height:1px}
@@ -339,7 +336,7 @@ textarea:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 4px r
 .area input:checked+span{background:var(--gold-pale);border-color:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold-soft)}
 .area input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
 .consent{display:flex;gap:12px;align-items:flex-start;text-align:left;font-weight:500;margin:22px 0 4px;cursor:pointer;line-height:1.6}
-.consent input{width:26px;height:26px;flex:none;margin-top:3px;accent-color:#b8860b}
+.consent input{width:26px;height:26px;flex:none;margin-top:3px;accent-color:#f0c94f}
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
 .priv{color:var(--muted);font-size:.95rem;line-height:1.65;text-align:center;margin:16px 0 0}
 .urgencia{color:var(--muted);font-size:.92rem;line-height:1.65;text-align:center;margin:10px auto 0;max-width:34em}
@@ -349,7 +346,7 @@ textarea:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 4px r
 #livro-bemvinda p{margin:.55em auto;max-width:32em;text-wrap:pretty}
 #livro-bemvinda .num-nome{font-size:1.12rem;color:var(--ink)}
 #livro-bemvinda .decl{margin:22px auto 10px}
-#livro-bemvinda .erro{color:#a33}
+#livro-bemvinda .erro{color:#ff9d9d}
 #livro-nomes{text-align:center}
 #livro-nomes p{margin:.3em 0;color:var(--muted)}
 .nomes-lista{font-size:1.06rem;color:var(--ink)!important;line-height:1.9}
@@ -616,7 +613,7 @@ if(typeof document!=='undefined'){
 """
 
 MARK_SVG = """<svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M 152 470 A 360 360 0 0 0 872 470" fill="none" stroke="#C99A2E" stroke-width="52" stroke-linecap="round"/><path d="M 272 470 A 240 240 0 0 0 752 470" fill="none" stroke="#C99A2E" stroke-width="52" stroke-linecap="round"/><path d="M 392 470 A 120 120 0 0 0 632 470" fill="none" stroke="#C99A2E" stroke-width="52" stroke-linecap="round"/><path d="M512 470 L512 838" stroke="#C99A2E" stroke-width="52" stroke-linecap="round"/><path d="M392 864 L632 864" stroke="#C99A2E" stroke-width="48" stroke-linecap="round"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(152 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(272 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(392 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(632 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(752 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(872 420)" fill="#C99A2E"/><path d="M0,-180 C40,-120 45,-70 45,-35 A45 45 0 1 1 -45,-35 C-45,-70 -40,-120 0,-180 Z" transform="translate(512 420) scale(1.33)" fill="#F0C94F"/></svg>"""
-FAVICON = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#171208'/><path d='M12 31 A20 20 0 0 0 52 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M18.7 31 A13.3 13.3 0 0 0 45.3 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M25.3 31 A6.7 6.7 0 0 0 38.7 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M32 31 L32 51' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M25 54 L39 54' stroke='#C99A2E' stroke-width='3.2' stroke-linecap='round'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(12 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(18.7 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(25.3 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(38.7 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(45.3 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(52 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(32 27) scale(1.35)' fill='#F0C94F'/></svg>"""
+FAVICON = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#071a33'/><path d='M12 31 A20 20 0 0 0 52 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M18.7 31 A13.3 13.3 0 0 0 45.3 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M25.3 31 A6.7 6.7 0 0 0 38.7 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M32 31 L32 51' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M25 54 L39 54' stroke='#C99A2E' stroke-width='3.2' stroke-linecap='round'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(12 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(18.7 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(25.3 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(38.7 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(45.3 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(52 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(32 27) scale(1.35)' fill='#F0C94F'/></svg>"""
 
 UI = {
  "pt": dict(site="Números da Fonte", tag="A Fonte fala através de tudo. Escuta o que esse número veio te dizer.",
@@ -673,8 +670,8 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 <meta property="og:image" content="{BASE_URL}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE_URL}/assets/og.png">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf5ec">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171208">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#071a33">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071a33">
 <link rel="icon" href="/favicon.svg?v={ASSET_V}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -941,8 +938,8 @@ def page_en(path, title, desc, body):
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{esc(canon)}">
 <meta property="og:locale" content="en"><meta property="og:image" content="{BASE_URL}/assets/og.png">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf5ec">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171208">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#071a33">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071a33">
 <link rel="icon" href="/favicon.svg?v={ASSET_V}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
