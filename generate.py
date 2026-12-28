@@ -11,7 +11,7 @@ DIST = ROOT / "dist"
 BASE_URL = os.environ.get("BASE_URL", "https://numeros-da-fonte.pages.dev").rstrip("/")
 TODAY = os.environ.get("BUILD_DATE", "2026-12-23")
 YT_URL = "https://www.youtube.com/@jesus.te.responde"
-ASSET_V = "20261223-livro-comunidade"  # versiona CSS/JS para furar cache antigo
+ASSET_V = "20261228-azul"  # versiona CSS/JS para furar cache antigo
 
 # Cada algarismo: tema, fase, dom, sombra, cuidar, fazer, soltar,
 # conselho, direção, atenção, passo de hoje, declaração.
