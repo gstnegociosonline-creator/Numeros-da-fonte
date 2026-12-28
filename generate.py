@@ -11,7 +11,7 @@ DIST = ROOT / "dist"
 BASE_URL = os.environ.get("BASE_URL", "https://numeros-da-fonte.pages.dev").rstrip("/")
 TODAY = os.environ.get("BUILD_DATE", "2026-12-23")
 YT_URL = "https://www.youtube.com/@jesus.te.responde"
-ASSET_V = "20261228-horas-iguais"  # versiona CSS/JS para furar cache antigo
+ASSET_V = "20261228-logo"  # versiona CSS/JS para furar cache antigo
 
 # Cada algarismo: tema, fase, dom, sombra, cuidar, fazer, soltar,
 # conselho, direção, atenção, passo de hoje, declaração.
@@ -681,7 +681,7 @@ def page(lang, path, title, desc, body, alt_path, extra_ld=None):
 {('<script type="application/ld+json">'+json.dumps(extra_ld,ensure_ascii=False)+'</script>') if extra_ld else ''}
 </head>
 <body>
-<header class="site"><a class="logo" href="{url_for(lang,'home')}">{MARK_SVG}{"Números <span class=\"gold\">da Fonte</span>" if lang=="pt" else "Números <span class=\"gold\">de la Fuente</span>"}</a>
+<header class="site"><a class="logo" href="{url_for(lang,'home')}">{MARK_SVG}{"Horas Iguais <span class=\"gold\">da Fonte</span>" if lang=="pt" else "Horas Espejo <span class=\"gold\">de la Fuente</span>"}</a>
 <nav class="lang"><a href="{url_for('pt','home')}"{' class="on"' if lang=='pt' else ''}>PT</a><a href="{url_for('es','home')}"{' class="on"' if lang=='es' else ''}>ES</a></nav></header>
 <main>{body}</main>
 <footer><p class="bridge">{MARK_SVG}<span>{'Escreve teu nome, eu te respondo — na comunidade ' if lang=='pt' else 'Escribe tu nombre, yo te respondo — en la comunidad '}<a href="{YT_URL}" rel="noopener">Jesús te responde</a>{' no YouTube. ' if lang=='pt' else ' en YouTube. '}<a href="{url_for(lang,'livro')}">{'Livro de Orações' if lang=='pt' else 'Libro de Oración'}</a></span></p>{esc(u['foot'])}</footer>
@@ -948,7 +948,7 @@ def page_en(path, title, desc, body):
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
-<header class="site"><a class="logo" href="/">{MARK_SVG}Números <span class="gold">da Fonte</span></a>
+<header class="site"><a class="logo" href="/">{MARK_SVG}Horas Iguais <span class="gold">da Fonte</span></a>
 <nav class="lang"><a href="/livro/">PT</a><a href="/es/libro/">ES</a><a href="/en/prayer-book/" class="on">EN</a></nav></header>
 <main>{body}</main>
 <footer><p class="bridge">{MARK_SVG}<span>Write your name, I answer you — in the <a href="{YT_URL}" rel="noopener">Jesús te responde</a> community on YouTube.</span></p>Here no one promises you a miracle, healing, money or a date — only counsel, direction and one step of light for today. A free mind: truth has no side, it reveals what is hidden.</footer>
