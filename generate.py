@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gerador reproduzível da Incronia (versão pública gratuita/SEO).
+"""Gerador reproduzível do Horas Iguais da Fonte (versão pública gratuita/SEO).
 Uso: BASE_URL=https://numeros-da-fonte.pages.dev python3 generate.py
 Sem dependências além da biblioteca padrão do Python 3.
 """
@@ -11,7 +11,7 @@ DIST = ROOT / "dist"
 BASE_URL = os.environ.get("BASE_URL", "https://numeros-da-fonte.pages.dev").rstrip("/")
 TODAY = os.environ.get("BUILD_DATE", "2026-12-23")
 YT_URL = "https://www.youtube.com/@jesus.te.responde"
-ASSET_V = "20261228-incronia"  # versiona CSS/JS para furar cache antigo
+ASSET_V = "20261228-horas-iguais"  # versiona CSS/JS para furar cache antigo
 
 # Cada algarismo: tema, fase, dom, sombra, cuidar, fazer, soltar,
 # conselho, direção, atenção, passo de hoje, declaração.
@@ -616,7 +616,7 @@ MARK_SVG = """<svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
 FAVICON = """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#071a33'/><path d='M12 31 A20 20 0 0 0 52 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M18.7 31 A13.3 13.3 0 0 0 45.3 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M25.3 31 A6.7 6.7 0 0 0 38.7 31' fill='none' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M32 31 L32 51' stroke='#C99A2E' stroke-width='3.4' stroke-linecap='round'/><path d='M25 54 L39 54' stroke='#C99A2E' stroke-width='3.2' stroke-linecap='round'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(12 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(18.7 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(25.3 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(38.7 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(45.3 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(52 27)' fill='#C99A2E'/><path d='M0,-10 C2.4,-6.6 2.7,-3.9 2.7,-1.9 A2.7 2.7 0 1 1 -2.7,-1.9 C-2.7,-3.9 -2.4,-6.6 0,-10 Z' transform='translate(32 27) scale(1.35)' fill='#F0C94F'/></svg>"""
 
 UI = {
- "pt": dict(site="Incronia", tag="Horas iguais e o número que te encontrou, lidos pela Fonte.",
+ "pt": dict(site="Horas Iguais da Fonte", tag="Horas iguais e o número que te encontrou, lidos pela Fonte.",
    search_label="Qual número apareceu?", search_ph="Digite aqui", search_btn="Consultar",
    name_label="Seu nome completo", name_ph="Ex.: Maria Silva", name_btn="Descobrir meu número",
    tab_num="Número", tab_name="Meu nome", home="Início", numbers="Números", hours="Horas iguais",
@@ -624,7 +624,7 @@ UI = {
    related="Veja também", root="Raiz", prev="Anterior", next="Próximo", copy="Copiar leitura", share="Compartilhar", fav="Guardar nos favoritos",
    foot="Aqui ninguém te promete milagre, cura, dinheiro ou data — só conselho, direção e um passo de luz para hoje. Mente livre: a verdade não tem lado, ela revela o oculto.",
    rules="Como casamos as letras", rules_text="Cada som do nome casa com a letra hebraica equivalente: a=א (1), e=ה (5), i=י (10), o/u=ו (6), e assim por diante, até tav ת (400). O h mudo não conta. Somamos tudo: esse total é o número do nome, e a raiz mostra a força de base."),
- "es": dict(site="Incronia", tag="Horas espejo y el número que te encontró, leídos por la Fuente.",
+ "es": dict(site="Horas Espejo de la Fuente", tag="Horas espejo y el número que te encontró, leídos por la Fuente.",
    search_label="¿Qué número apareció?", search_ph="Escribe aquí", search_btn="Consultar",
    name_label="Tu nombre completo", name_ph="Ej.: María Silva", name_btn="Descubrir mi número",
    tab_num="Número", tab_name="Mi nombre", home="Inicio", numbers="Números", hours="Horas iguales",
@@ -791,7 +791,7 @@ def hours_list():
 AREAS = ["familia","saude","trabalho","paz","protecao","outro"]
 LIVRO = {
  "pt": dict(path="/livro/", alt="/es/libro/",
-   title="Livro de Orações — escreve teu nome, a gente ora por ti | Incronia",
+   title="Livro de Orações — escreve teu nome, a gente ora por ti | Horas Iguais da Fonte",
    desc="Escreve teu nome no Livro de Orações: guardamos com carinho, oramos por ti e respondemos pelo teu nome, com o número dele. Sem cadastro, sem promessa vazia.",
    h1="Livro de Orações", tag="Escreve teu nome. A gente guarda ele aqui e ora por ti.",
    nome="Teu nome", nome_ph="Como tu queres ser chamado(a)",
@@ -819,7 +819,7 @@ LIVRO = {
    ritual_p='Na comunidade <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> ninguém é só mais um número: cada nome é chamado, ouvido e respondido.',
    links='Queres ver o número do teu nome? <a href="/meu-nome/">Descobre aqui</a> · Um número apareceu para ti? <a href="/">Consulta o significado</a>'),
  "es": dict(path="/es/libro/", alt="/livro/",
-   title="Libro de Oración — escribe tu nombre, oramos por ti | Incronia",
+   title="Libro de Oración — escribe tu nombre, oramos por ti | Horas Espejo de la Fuente",
    desc="Escribe tu nombre en el Libro de Oración: lo guardamos con cariño, oramos por ti y te respondemos por tu nombre, con su número. Sin registro, sin promesas vacías.",
    h1="Libro de Oración", tag="Escribe tu nombre. Lo guardamos aquí y oramos por ti.",
    nome="Tu nombre", nome_ph="Como quieres que te llamemos",
@@ -847,7 +847,7 @@ LIVRO = {
    ritual_p='En la comunidad <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> nadie es un número más: cada nombre es llamado, escuchado y respondido.',
    links='¿Quieres ver el número de tu nombre? <a href="/es/mi-nombre/">Descúbrelo aquí</a> · ¿Un número apareció para ti? <a href="/es/">Consulta su significado</a>'),
  "en": dict(path="/en/prayer-book/", alt="/es/libro/",
-   title="Prayer Book — write your name, we pray for you | Incronia",
+   title="Prayer Book — write your name, we pray for you | Horas Iguais da Fonte",
    desc="Write your name in the Prayer Book: we keep it with care, pray for you and answer you by name, with your name's number. No sign-up, no empty promises.",
    h1="Prayer Book", tag="Write your name. We keep it here and pray for you.",
    nome="Your name", nome_ph="How you would like to be called",
@@ -983,7 +983,7 @@ def main():
 <a href="{url_for(lang,'horas')}">{u['hours']}</a> ·
 <a href="{url_for(lang,'nome')}">{u['tab_name']}</a> ·
 <a href="{url_for(lang,'livro')}">{'Livro de Orações' if lang=='pt' else 'Libro de Oración'}</a></p>"""
-        title = "Significado dos números e horas iguais | Incronia" if lang=="pt" else "Significado de los números y horas espejo | Incronia"
+        title = "Significado dos números e horas iguais | Horas Iguais da Fonte" if lang=="pt" else "Significado de los números y horas espejo | Horas Espejo de la Fuente"
         desc = "Veja o significado do número que apareceu para você: número do anjo, hora igual no relógio e o número do seu nome. Leitura direta e simples, sem promessa vazia." if lang=="pt" else "Mira el significado del número que apareció para ti: número de ángel, hora espejo en el reloj y el número de tu nombre. Lectura directa y simple, sin promesa vacía."
         p=url_for(lang,"home")
         site_ld={"@context":"https://schema.org","@type":"WebSite","name":u['site'],"url":BASE_URL+p,
@@ -999,7 +999,7 @@ def main():
           '<section class="card ritual"><p class="frase">Escreve teu nome. Eu te respondo.</p>'
           '<p>Teu nome tem um número e uma força. Na comunidade <a href="https://www.youtube.com/@jesus.te.responde" rel="noopener">Jesús te responde</a> a gente responde pelo nome, e E no <a href="/livro/">Livro de Orações</a> a gente guarda teu nome com carinho e ora por ti.</p></section>')
         body=f"<h1 class='page-title'>{u['tab_name']}</h1>{search_block(lang)}{ritual}"
-        title="Número do seu nome: descubra pelas letras hebraicas | Incronia" if lang=="pt" else "Número de tu nombre: descúbrelo por las letras hebreas | Incronia"
+        title="Número do seu nome: descubra pelas letras hebraicas | Horas Iguais da Fonte" if lang=="pt" else "Número de tu nombre: descúbrelo por las letras hebreas | Horas Espejo de la Fuente"
         desc="Qual é o número do seu nome? Digite e veja letra por letra o equivalente hebraico, a soma e a raiz, com leitura simples e direta." if lang=="pt" else "¿Cuál es el número de tu nombre? Escríbelo y mira letra por letra el equivalente hebreo, la suma y la raíz, con lectura simple y directa."
         write_page(p,page(lang,p,title,desc,body,url_for(other,"nome"))); urls.append(p)
         # Números 0–999
@@ -1009,11 +1009,11 @@ def main():
             theme=DATA[lang][r["root"]][0]
             rep3 = len(label)==3 and len(set(label))==1
             if lang=="pt":
-                title=f"Significado do número {n} — {theme} | Incronia"
+                title=f"Significado do número {n} — {theme} | Horas Iguais da Fonte"
                 desc=(f"Número do anjo {n}: significado espiritual de ver {n} — {theme}. Conselho, direção, atenção e um passo simples para hoje." if rep3 else
                       f"Significado espiritual do número {n}: o que quer dizer ver {n} — {theme}. Conselho, direção, atenção e um passo simples para hoje.")
             else:
-                title=f"Significado del número {n} — {theme} | Incronia"
+                title=f"Significado del número {n} — {theme} | Horas Espejo de la Fuente"
                 desc=(f"Número de ángel {n}: significado espiritual de ver {n} — {theme}. Consejo, dirección, atención y un paso simple para hoy." if rep3 else
                       f"Significado espiritual del número {n}: qué quiere decir ver {n} — {theme}. Consejo, dirección, atención y un paso simple para hoy.")
             p=url_for(lang,"numero",label)
@@ -1025,10 +1025,10 @@ def main():
             theme=DATA[lang][r["root"]][0]
             igual = label[:2]==label[3:]
             if lang=="pt":
-                title=f"{label} significado: hora {'igual' if igual else 'espelhada'} — {theme} | Incronia"
+                title=f"{label} significado: hora {'igual' if igual else 'espelhada'} — {theme} | Horas Iguais da Fonte"
                 desc=f"Viu {label} no relógio? Significado espiritual da hora {'igual' if igual else 'espelhada'} {label}: {theme}, com conselho, direção, atenção e um passo para hoje."
             else:
-                title=f"Hora espejo {label}: significado — {theme} | Incronia"
+                title=f"Hora espejo {label}: significado — {theme} | Horas Espejo de la Fuente"
                 desc=f"¿Viste {label} en el reloj? Significado espiritual de la hora espejo {label} (hora igual): {theme}, con consejo, dirección, atención y un paso para hoy."
             p=url_for(lang,"hora",label)
             write_page(p,page(lang,p,title,desc,body,url_for(other,"hora",label))); urls.append(p)
@@ -1042,7 +1042,7 @@ def main():
         body=(f"<h1 class='page-title'>{u['numbers']} 0–999</h1><p class='index-intro'>{intro}</p>"
               f"<h2 class='index-h'>{rep_h}</h2><p class='rel'>{reps}</p>"
               f"<h2 class='index-h'>{'Todos os números' if lang=='pt' else 'Todos los números'}</h2><div class='grid'>{grid}</div>")
-        title="Todos os números de 0 a 999 — significado | Incronia" if lang=="pt" else "Todos los números del 0 al 999 — significado | Incronia"
+        title="Todos os números de 0 a 999 — significado | Horas Iguais da Fonte" if lang=="pt" else "Todos los números del 0 al 999 — significado | Horas Espejo de la Fuente"
         desc="Índice completo dos números de 0 a 999, cada um com sua leitura direta e simples." if lang=="pt" else "Índice completo de los números del 0 al 999, cada uno con su lectura directa y simple."
         write_page(p,page(lang,p,title,desc,body,url_for(other,"numeros"))); urls.append(p)
         p=url_for(lang,"horas")
@@ -1056,7 +1056,7 @@ def main():
         body=(f"<h1 class='page-title'>{u['hours']}</h1><p class='index-intro'>{intro}</p>"
               f"<h2 class='index-h'>{u['hours']}</h2><div class='grid'>{g1}</div>"
               f"<h2 class='index-h'>{h_esp}</h2><div class='grid'>{g2}</div>")
-        title="Horas iguais: significado de 00:00 a 23:23 | Incronia" if lang=="pt" else "Horas espejo: significado de 00:00 a 23:23 | Incronia"
+        title="Horas iguais: significado de 00:00 a 23:23 | Horas Iguais da Fonte" if lang=="pt" else "Horas espejo: significado de 00:00 a 23:23 | Horas Espejo de la Fuente"
         desc="Significado de todas as horas iguais e espelhadas, como 11:11, 22:22 e 12:21. Leitura direta e simples, com conselho e direção." if lang=="pt" else "Significado de todas las horas espejo e iguales, como 11:11, 22:22 y 12:21. Lectura directa y simple, con consejo y dirección."
         write_page(p,page(lang,p,title,desc,body,url_for(other,"horas"))); urls.append(p)
     # Livro de Orações (PT/ES/EN)
@@ -1070,7 +1070,7 @@ def main():
              "<p style='text-align:center'>Esta página não apareceu para você — mas o seu número pode estar aqui:</p>"
              + search_block("pt") +
              "<p style='text-align:center'><a href='/'>Voltar ao início</a> · <a href='/es/'>Volver al inicio</a></p>")
-    (DIST/"404.html").write_text(page("pt","/404.html","Página não encontrada | Incronia","Página não encontrada.",body404,"/es/"),encoding="utf-8")
+    (DIST/"404.html").write_text(page("pt","/404.html","Página não encontrada | Horas Iguais da Fonte","Página não encontrada.",body404,"/es/"),encoding="utf-8")
     (DIST/"_headers").write_text("/assets/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n",encoding="utf-8")
     (DIST/"robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /livro-admin/\nDisallow: /api/\nSitemap: {BASE_URL}/sitemap.xml\n",encoding="utf-8")
     # Sitemap dividido: índice + partes <30KB (limite de argumento do deploy via CLI)
